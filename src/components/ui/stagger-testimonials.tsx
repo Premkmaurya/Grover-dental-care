@@ -1,12 +1,24 @@
 "use client"
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SQRT_5000 = Math.sqrt(5000);
 
 const testimonials = [
+  {
+    tempId: 0,
+    testimonial: "The procedure was very well explained by the doctors before proceeding. Very professional and hygienic clinic. A good experience overall. Would highly recommend visit to such experts with great experience.",
+    by: "SAARTHIi Skills and talents",
+    imgSrc: "https://lh3.googleusercontent.com/a/ACg8ocL3DQX0_LdBEwRgw7_nyag-CbsZoCn3zsT9f5IqIubZlD5Dyg=w72-h72-p-rp-mo-br100"
+  },
+  {
+    tempId: 1,
+    testimonial: "I got my treatment done for missing teeth.  Good treatment and affordable.  Best dental clinic in lucknow.",
+    by: "Nihal Siddiqui",
+    imgSrc: "https://lh3.googleusercontent.com/a/ACg8ocKBMj4PPryZwb93YAVyYq0m-m-dBl9ClBiq9ZEtjvpssaHmIQ=w72-h72-p-rp-mo-br100"
+  },
   {
     tempId: 2,
     testimonial: "Sir dr. Rohit ji and dr. Shivanjali mam provide excellent traetment, and i feel much better.",
@@ -40,22 +52,23 @@ interface TestimonialCardProps {
   cardSize: number;
 }
 
-const TestimonialCard: React.FC<TestimonialCardProps> = ({ 
-  position, 
-  testimonial, 
-  handleMove, 
-  cardSize 
+const TestimonialCard: React.FC<TestimonialCardProps> = ({
+  position,
+  testimonial,
+  handleMove,
+  cardSize
 }) => {
   const isCenter = position === 0;
+  const visibleOffset = Math.abs(position);
 
   return (
     <div
       onClick={() => handleMove(position)}
       className={cn(
-        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-8 transition-all duration-500 ease-in-out select-none",
-        isCenter 
-          ? "z-10 bg-slate-900 text-white border-[#4FB3BF]" 
-          : "z-0 bg-slate-950/90 text-slate-400 border-slate-800 hover:border-[#4FB3BF]/50"
+        "absolute left-1/2 top-1/2 cursor-pointer border p-7 transition-all duration-500 ease-in-out select-none",
+        isCenter
+          ? "z-20 bg-slate-900 text-white border-[#4FB3BF] pointer-events-auto"
+          : "z-10 bg-slate-950/95 text-slate-400 border-slate-800 hover:border-[#4FB3BF]/70"
       )}
       style={{
         width: cardSize,
@@ -63,11 +76,12 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
         clipPath: `polygon(50px 0%, calc(100% - 50px) 0%, 100% 50px, 100% 100%, calc(100% - 50px) 100%, 50px 100%, 0 100%, 0 0)`,
         transform: `
           translate(-50%, -50%) 
-          translateX(${(cardSize / 1.5) * position}px)
-          translateY(${isCenter ? -65 : position % 2 ? 15 : -15}px)
-          rotate(${isCenter ? 0 : position % 2 ? 2.5 : -2.5}deg)
+          translateX(${(cardSize * (window.innerWidth < 640 ? 0.72 : 0.92)) * position}px)
+          translateY(${isCenter ? -45 : position % 2 ? 18 : -18}px)
+          rotate(${isCenter ? 0 : position % 2 ? 2 : -2}deg)
         `,
-        boxShadow: isCenter ? "0px 8px 0px 0px #4FB3BF" : "0px 0px 0px 0px transparent"
+        boxShadow: isCenter ? "0px 8px 0px 0px #4FB3BF" : "0px 10px 30px rgba(2, 6, 23, 0.18)",
+        opacity: isCenter ? 1 : visibleOffset === 1 ? 0.82 : 0.58
       }}
     >
       <span
@@ -85,19 +99,18 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
       <img
         src={testimonial.imgSrc}
         alt={`${testimonial.by.split(',')[0]}`}
-        className="mb-6 h-14 w-12 bg-slate-800 object-cover object-top rounded-sm"
-        style={{
-          boxShadow: "3px 3px 0px #0f172a"
-        }}
+        className="mb-5 h-12 w-12 shrink-0 rounded-full border-2 border-white/15 bg-slate-800 object-cover object-top"
+        loading="lazy"
       />
-      <h3 className={cn(
-        "text-base sm:text-lg font-medium leading-snug",
-        isCenter ? "text-white" : "text-slate-300"
+      <blockquote className={cn(
+        "overflow-hidden text-[15px] sm:text-lg font-medium leading-[1.45]",
+        isCenter ? "text-white" : "text-slate-300",
+        isCenter ? "line-clamp-[8]" : "line-clamp-[7]"
       )}>
         "{testimonial.testimonial}"
-      </h3>
+      </blockquote>
       <p className={cn(
-        "absolute bottom-8 left-8 right-8 mt-2 text-xs font-semibold tracking-wide uppercase",
+        "absolute bottom-7 left-7 right-7 text-[11px] font-semibold leading-snug tracking-wide",
         isCenter ? "text-[#4FB3BF]" : "text-slate-500"
       )}>
         - {testimonial.by}
@@ -107,31 +120,20 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
 };
 
 export const StaggerTestimonials: React.FC = () => {
-  const [cardSize, setCardSize] = useState(365);
-  const [testimonialsList, setTestimonialsList] = useState(testimonials);
+  const [cardSize, setCardSize] = useState(360);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const handleMove = (steps: number) => {
-    const newList = [...testimonialsList];
-    if (steps > 0) {
-      for (let i = steps; i > 0; i--) {
-        const item = newList.shift();
-        if (!item) return;
-        newList.push({ ...item, tempId: Math.random() });
-      }
-    } else {
-      for (let i = steps; i < 0; i++) {
-        const item = newList.pop();
-        if (!item) return;
-        newList.unshift({ ...item, tempId: Math.random() });
-      }
-    }
-    setTestimonialsList(newList);
+    setActiveIndex((current) =>
+      (current + steps + testimonials.length) % testimonials.length
+    );
   };
 
   useEffect(() => {
     const updateSize = () => {
-      const { matches } = window.matchMedia("(min-width: 640px)");
-      setCardSize(matches ? 365 : 290);
+      setCardSize(window.matchMedia("(min-width: 640px)").matches ? 360 : 310);
     };
 
     updateSize();
@@ -139,15 +141,44 @@ export const StaggerTestimonials: React.FC = () => {
     return () => window.removeEventListener("resize", updateSize);
   }, []);
 
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => handleMove(1), 6000);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
   return (
     <div
-      className="relative w-full overflow-hidden bg-transparent"
-      style={{ height: 600 }}
+      className="relative w-full overflow-hidden bg-transparent outline-none"
+      style={{ height: cardSize + 160 }}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      onTouchStart={(event) => {
+        touchStartX.current = event.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(event) => {
+        if (touchStartX.current === null) return;
+        const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
+        const distance = endX - touchStartX.current;
+        if (Math.abs(distance) > 45) handleMove(distance > 0 ? -1 : 1);
+        touchStartX.current = null;
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") handleMove(-1);
+        if (event.key === "ArrowRight") handleMove(1);
+      }}
+      tabIndex={0}
+      role="region"
+      aria-label="Patient testimonial carousel"
+      aria-live="polite"
     >
-      {testimonialsList.map((testimonial, index) => {
-        const position = testimonialsList.length % 2
-          ? index - (testimonialsList.length + 1) / 2
-          : index - testimonialsList.length / 2;
+      {testimonials.map((testimonial, index) => {
+        let position = index - activeIndex;
+        if (position > testimonials.length / 2) position -= testimonials.length;
+        if (position < -testimonials.length / 2) position += testimonials.length;
+        if (Math.abs(position) > 2) return null;
         return (
           <TestimonialCard
             key={testimonial.tempId}
