@@ -72,6 +72,12 @@ export const FAQ: React.FC = () => {
       }
     }))
   };
+  const categories: { label: string; value: typeof filter }[] = [
+    { label: 'All Questions', value: 'all' },
+    { label: 'General & Hours', value: 'general' },
+    { label: 'Insurance & Costs', value: 'insurance' },
+    { label: 'Dental Procedures', value: 'treatment' },
+  ];
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28">
@@ -100,24 +106,20 @@ export const FAQ: React.FC = () => {
           <input
             type="text"
             placeholder="Search questions (e.g. pain, insurance)..."
+            aria-label="Search frequently asked questions"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-12 pr-4 py-3 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-sm dark:text-white"
           />
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+          <Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
         </div>
 
         {/* Filter Categories */}
         <div className="flex justify-center gap-2 md:gap-4 mb-10 overflow-x-auto pb-2 no-scrollbar">
-          {[
-            { label: 'All Questions', value: 'all' },
-            { label: 'General & Hours', value: 'general' },
-            { label: 'Insurance & Costs', value: 'insurance' },
-            { label: 'Dental Procedures', value: 'treatment' },
-          ].map((tab, idx) => (
+          {categories.map((tab) => (
             <button
-              key={idx}
-              onClick={() => setFilter(tab.value as any)}
+              key={tab.value}
+              onClick={() => setFilter(tab.value)}
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${
                 filter === tab.value
                   ? 'bg-[#0F4C81] text-white shadow-md'

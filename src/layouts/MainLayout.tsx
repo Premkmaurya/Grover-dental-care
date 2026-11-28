@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Phone, Calendar, MessageSquare, ChevronUp, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,8 +7,8 @@ import { useBooking } from '../context/BookingContext';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ExitIntentPopup from '../components/ExitIntentPopup';
-import BookingForm from '../components/BookingForm';
-import LoadingScreen from '../components/LoadingScreen';
+
+const BookingForm = lazy(() => import('../components/BookingForm'));
 
 // Scroll to top helper on route transitions
 const ScrollToTop = () => {
@@ -28,24 +28,71 @@ interface MainLayoutProps {
 export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const { isBookingOpen, openBooking, closeBooking } = useBooking();
   const location = useLocation();
-  const [isLoading, setIsLoading] = React.useState(true);
+  const bookingDialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   // Close booking modal when route changes
   useEffect(() => {
     closeBooking();
-  }, [location.pathname]);
+  }, [location.pathname, closeBooking]);
 
-  // Lock body scroll when booking modal or loading screen is active
+  // Lock body scroll while the booking dialog is open.
   useEffect(() => {
-    if (isBookingOpen || isLoading) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!isBookingOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
     };
-  }, [isBookingOpen, isLoading]);
+  }, [isBookingOpen]);
+
+  useEffect(() => {
+    if (!isBookingOpen) return;
+
+    previousFocusRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+    const dialog = bookingDialogRef.current;
+    const focusableElements = () => dialog?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    const firstFocusable = focusableElements()?.[0];
+    (firstFocusable ?? dialog)?.focus();
+
+    const handleDialogKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeBooking();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(focusableElements() ?? []);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleDialogKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleDialogKeyDown);
+      previousFocusRef.current?.focus();
+    };
+  }, [isBookingOpen, closeBooking]);
 
   // Scroll to top button visibility trigger
   const [showScrollTop, setShowScrollTop] = React.useState(false);
@@ -63,21 +110,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex flex-col justify-between transition-colors duration-300">
-      <AnimatePresence mode="popLayout">
-        {isLoading && (
-          <LoadingScreen onFinished={() => setIsLoading(false)} />
-        )}
-      </AnimatePresence>
-
       <ScrollToTop />
       <ExitIntentPopup />
       
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+
       {/* Sticky Top Header Navigation */}
       <Navbar />
       
       {/* Main Routing View with Page Transition Animations */}
-      <main className="flex-grow flex flex-col">
-        <AnimatePresence mode="wait">
+      <main id="main-content" tabIndex={-1} className="flex-grow flex flex-col">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 15 }}
@@ -171,11 +214,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
             {/* Modal Card wrapper */}
             <motion.div
+              ref={bookingDialogRef}
               initial={{ scale: 0.95, y: 30 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 30 }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
               className="relative w-full max-w-2xl z-10 my-auto"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Appointment booking"
+              aria-labelledby="booking-form-title"
+              tabIndex={-1}
             >
               {/* Close Button */}
               <button
@@ -186,7 +235,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 <X className="w-5 h-5" />
               </button>
 
-              <BookingForm />
+              <Suspense fallback={<p className="rounded-3xl bg-white p-8 text-center dark:bg-slate-900" role="status">Loading appointment form…</p>}>
+                <BookingForm />
+              </Suspense>
             </motion.div>
           </motion.div>
         )}

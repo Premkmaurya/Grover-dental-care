@@ -19,7 +19,7 @@ export const ServiceDetails: React.FC = () => {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-32 pb-20 flex flex-col items-center justify-center px-8 text-center">
         <AlertCircle className="w-16 h-16 text-red-500 mb-6" />
-        <h2 className="text-3xl font-bold text-slate-800 dark:text-white mb-2">Service Not Found</h2>
+        <h1 className="text-3xl font-bold text-slate-800 dark:text-white mb-2">Service Not Found</h1>
         <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-md">We couldn't find the service profile you are looking for.</p>
         <Link to="/services" className="px-6 py-3 rounded-full bg-[#0F4C81] text-white font-semibold hover:bg-[#0B3A63] transition-all">
           Return to Services
@@ -88,9 +88,9 @@ export const ServiceDetails: React.FC = () => {
 
           {/* Right Benefits Box */}
           <div className="lg:col-span-5 bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200/50 dark:border-slate-800 shadow-md space-y-6">
-            <h3 className="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+            <h2 className="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
               <ShieldCheck className="text-[#4FB3BF] w-6 h-6" /> Treatment Benefits
-            </h3>
+            </h2>
             <ul className="space-y-4">
               {service.benefits.map((benefit, idx) => (
                 <li key={idx} className="flex items-start gap-3">
@@ -116,7 +116,7 @@ export const ServiceDetails: React.FC = () => {
                 <div className="absolute -left-[38px] top-0.5 w-6 h-6 rounded-full bg-[#0F4C81] text-white text-xs font-bold flex items-center justify-center border-2 border-white dark:border-slate-800 shadow">
                   {idx + 1}
                 </div>
-                <h4 className="text-lg font-bold text-slate-800 dark:text-white mb-2">{step}</h4>
+                <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">{step}</h3>
               </div>
             ))}
           </div>
@@ -124,13 +124,13 @@ export const ServiceDetails: React.FC = () => {
 
         {/* Treatment Specific FAQs */}
         <div className="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200/50 dark:border-slate-800 shadow-md">
-          <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-6 flex items-center gap-2">
+          <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-6 flex items-center gap-2">
             <Heart className="w-5 h-5 text-[#4FB3BF]" /> Treatment FAQs
-          </h3>
+          </h2>
           <div className="space-y-6">
             {service.faq.map((faqItem, i) => (
               <div key={i} className="border-b border-slate-100 dark:border-slate-800 pb-4 last:border-0 last:pb-0">
-                <h4 className="font-bold text-slate-800 dark:text-white text-sm mb-1">{faqItem.q}</h4>
+                <h3 className="font-bold text-slate-800 dark:text-white text-sm mb-1">{faqItem.q}</h3>
                 <p className="text-slate-550 dark:text-slate-400 text-xs leading-relaxed">{faqItem.a}</p>
               </div>
             ))}

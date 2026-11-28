@@ -18,7 +18,7 @@ export const DoctorProfile: React.FC = () => {
   if (!doc) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-32 pb-20 flex flex-col items-center justify-center px-8 text-center">
-        <h2 className="text-3xl font-bold text-slate-800 dark:text-white mb-2">Specialist Not Found</h2>
+        <h1 className="text-3xl font-bold text-slate-800 dark:text-white mb-2">Specialist Not Found</h1>
         <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-md">We couldn't find the doctor profile you are looking for.</p>
         <Link to="/doctors" className="px-6 py-3 rounded-full bg-[#0F4C81] text-white font-semibold hover:bg-[#0B3A63] transition-all">
           Return to Team
@@ -54,7 +54,10 @@ export const DoctorProfile: React.FC = () => {
             <img 
               src={doc.image} 
               alt={doc.name} 
+              width={1024}
+              height={1024}
               className="w-full h-full object-cover"
+              decoding="async"
             />
           </div>
 
@@ -88,9 +91,9 @@ export const DoctorProfile: React.FC = () => {
           
           {/* Credentials */}
           <div className="lg:col-span-7 bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200/50 dark:border-slate-800 shadow-md space-y-6">
-            <h3 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
               <FileText className="w-5 h-5 text-[#4FB3BF]" /> Credentials & Certifications
-            </h3>
+            </h2>
             
             <ul className="space-y-4">
               {doc.credentials.map((cred, idx) => (
@@ -106,9 +109,9 @@ export const DoctorProfile: React.FC = () => {
 
           {/* Schedule */}
           <div className="lg:col-span-5 bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200/50 dark:border-slate-800 shadow-md space-y-6">
-            <h3 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
               <Clock className="w-5 h-5 text-[#4FB3BF]" /> Consult Hours
-            </h3>
+            </h2>
 
             <div className="space-y-3">
               {doc.schedule.map((slot, idx) => (
@@ -131,13 +134,13 @@ export const DoctorProfile: React.FC = () => {
 
         {/* Doctor FAQ */}
         <div className="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200/50 dark:border-slate-800 shadow-md">
-          <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-6 flex items-center gap-2">
+          <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-6 flex items-center gap-2">
             <HeartHandshake className="w-5 h-5 text-[#4FB3BF]" /> Doctor Consultation FAQs
-          </h3>
+          </h2>
           <div className="space-y-6">
             {doc.faq.map((faqItem, i) => (
               <div key={i} className="border-b border-slate-100 dark:border-slate-800 pb-4 last:border-0 last:pb-0">
-                <h4 className="font-bold text-slate-800 dark:text-white text-sm mb-1">{faqItem.q}</h4>
+                <h3 className="font-bold text-slate-800 dark:text-white text-sm mb-1">{faqItem.q}</h3>
                 <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">{faqItem.a}</p>
               </div>
             ))}

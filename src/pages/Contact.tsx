@@ -22,7 +22,7 @@ export const Contact: React.FC = () => {
   
   const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactInput>();
 
-  const onSubmit = async (_data: ContactInput) => {
+  const onSubmit = async () => {
     setIsPending(true);
     // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 1200));
@@ -57,7 +57,7 @@ export const Contact: React.FC = () => {
           
           {/* Left info column */}
           <div className="lg:col-span-5 space-y-8">
-            <h3 className="text-2xl font-bold text-slate-800 dark:text-white">Clinic Location & Hours</h3>
+            <h2 className="text-2xl font-bold text-slate-800 dark:text-white">Clinic Location & Hours</h2>
             
             <div className="space-y-4">
               <div className="flex items-start gap-4 p-5 bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 rounded-3xl shadow-sm">
@@ -65,7 +65,7 @@ export const Contact: React.FC = () => {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">Clinic Address</h4>
+                  <h3 className="font-bold text-slate-800 dark:text-white text-sm">Clinic Address</h3>
                   <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">
                     Basement Floor, Galaxy Hotel Building, B2, Aishbagh Chauraha, Naka Hindola, Lucknow, UP 226004
                   </p>
@@ -77,7 +77,7 @@ export const Contact: React.FC = () => {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">Contact Number</h4>
+                  <h3 className="font-bold text-slate-800 dark:text-white text-sm">Contact Number</h3>
                   <p className="text-[#0F4C81] dark:text-[#4FB3BF] font-semibold text-xs mt-1">
                     <a href="tel:+919919974709" className="hover:underline">+91 99199 74709</a>
                   </p>
@@ -89,7 +89,7 @@ export const Contact: React.FC = () => {
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">Clinic Timings</h4>
+                  <h3 className="font-bold text-slate-800 dark:text-white text-sm">Clinic Timings</h3>
                   <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">Mon - Fri: {businessHours.weekday}</p>
                   <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Saturday: {businessHours.saturday}</p>
                   <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Sunday: {businessHours.sunday}</p>
@@ -132,11 +132,11 @@ export const Contact: React.FC = () => {
           <div className="lg:col-span-7">
             <ScrollReveal direction="left">
               {isSuccess ? (
-                <div className="bg-white dark:bg-slate-800 p-8 md:p-12 rounded-3xl border border-emerald-200/50 dark:border-emerald-900/30 text-center shadow-xl space-y-6">
+                <div role="status" className="bg-white dark:bg-slate-800 p-8 md:p-12 rounded-3xl border border-emerald-200/50 dark:border-emerald-900/30 text-center shadow-xl space-y-6">
                   <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-500 rounded-full flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-800 dark:text-white">Message Dispatched!</h3>
+                  <h2 className="text-2xl font-bold text-slate-800 dark:text-white">Message Dispatched!</h2>
                   <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm mx-auto leading-relaxed">
                     Thank you. Your message has been routed to our clinic desk. Our team will contact you shortly regarding your enquiry.
                   </p>
@@ -153,67 +153,81 @@ export const Contact: React.FC = () => {
                   className="bg-white dark:bg-slate-800 p-8 md:p-10 rounded-3xl border border-slate-200/50 dark:border-slate-800 shadow-xl space-y-6"
                 >
                   <div className="mb-4">
-                    <h3 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                    <h2 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
                       <Mail className="text-[#4FB3BF] w-6 h-6" /> Online Query Desk
-                    </h3>
+                    </h2>
                     <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">Submit dental questions or appointment enquiries.</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Name */}
                     <div>
-                      <label className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Full Name</label>
+                      <label htmlFor="contact-name" className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Full Name</label>
                       <input
+                        id="contact-name"
                         type="text"
+                        autoComplete="name"
                         placeholder="Your Name"
                         {...register("name", { required: "Name is required" })}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "contact-name-error" : undefined}
                         className={`w-full px-4 py-3 rounded-xl border dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-sm dark:text-white ${
                           errors.name ? 'border-red-400' : 'border-slate-200 dark:border-slate-800'
                         }`}
                       />
-                      {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
+                      {errors.name && <p id="contact-name-error" role="alert" className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
                     </div>
 
                     {/* Email */}
                     <div>
-                      <label className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Email Address</label>
+                      <label htmlFor="contact-email" className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Email Address</label>
                       <input
+                        id="contact-email"
                         type="email"
+                        autoComplete="email"
                         placeholder="name@example.com"
                         {...register("email", { 
                           required: "Email is required",
                           pattern: { value: /^\S+@\S+$/i, message: "Invalid email" } 
                         })}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "contact-email-error" : undefined}
                         className={`w-full px-4 py-3 rounded-xl border dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-sm dark:text-white ${
                           errors.email ? 'border-red-400' : 'border-slate-200 dark:border-slate-800'
                         }`}
                       />
-                      {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
+                      {errors.email && <p id="contact-email-error" role="alert" className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
                     </div>
 
                     {/* Phone */}
                     <div className="md:col-span-2">
-                      <label className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Phone Number</label>
+                      <label htmlFor="contact-phone" className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Phone Number</label>
                       <input
+                        id="contact-phone"
                         type="tel"
+                        autoComplete="tel"
                         placeholder="+91 99199 74709"
                         {...register("phone")}
+                        aria-invalid={Boolean(errors.phone)}
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-sm dark:text-white"
                       />
                     </div>
 
                     {/* Message */}
                     <div className="md:col-span-2">
-                      <label className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Message</label>
+                      <label htmlFor="contact-message" className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Message</label>
                       <textarea
+                        id="contact-message"
                         rows={5}
                         placeholder="How can our dental team assist you?"
                         {...register("message", { required: "Message is required" })}
+                        aria-invalid={Boolean(errors.message)}
+                        aria-describedby={errors.message ? "contact-message-error" : undefined}
                         className={`w-full px-4 py-3 rounded-xl border dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-sm dark:text-white resize-none ${
                           errors.message ? 'border-red-400' : 'border-slate-200 dark:border-slate-800'
                         }`}
                       />
-                      {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
+                      {errors.message && <p id="contact-message-error" role="alert" className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
                     </div>
                   </div>
 
@@ -242,9 +256,9 @@ export const Contact: React.FC = () => {
           
           <ScrollReveal direction="up" delay={0.1}>
             <div className="space-y-3">
-              <h4 className="font-extrabold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-wider text-xs flex items-center gap-1.5">
+              <h2 className="font-extrabold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-wider text-xs flex items-center gap-1.5">
                 <Compass className="w-4 h-4" /> Covered Service Areas
-              </h4>
+              </h2>
               <ul className="space-y-1.5 text-slate-500 dark:text-slate-400 text-xs">
                 {serviceAreas.map((area, idx) => (
                   <li key={idx}>&bull; {area}</li>
@@ -255,9 +269,9 @@ export const Contact: React.FC = () => {
 
           <ScrollReveal direction="up" delay={0.2}>
             <div className="space-y-3">
-              <h4 className="font-extrabold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-wider text-xs flex items-center gap-1.5">
+              <h2 className="font-extrabold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-wider text-xs flex items-center gap-1.5">
                 <MapPin className="w-4 h-4" /> Nearby Landmarks
-              </h4>
+              </h2>
               <ul className="space-y-1.5 text-slate-500 dark:text-slate-400 text-xs">
                 {nearbyLocations.map((landmark, idx) => (
                   <li key={idx}>&bull; {landmark}</li>
@@ -268,9 +282,9 @@ export const Contact: React.FC = () => {
 
           <ScrollReveal direction="up" delay={0.3}>
             <div className="space-y-3">
-              <h4 className="font-extrabold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-wider text-xs flex items-center gap-1.5">
+              <h2 className="font-extrabold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-wider text-xs flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" /> Emergency Dentistry
-              </h4>
+              </h2>
               <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">
                 {emergencyContact.guidelines}
               </p>

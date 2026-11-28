@@ -30,8 +30,11 @@ export const Accordion: React.FC<AccordionProps> = ({ items }) => {
             }`}
           >
             <button
+              id={`faq-question-${index}`}
               onClick={() => toggle(index)}
-              className="w-full flex items-center justify-between p-6 text-left font-semibold text-white/80 hover:text-[#109fffc7] transition-colors focus:outline-none"
+              className="w-full flex items-center justify-between p-6 text-left font-semibold text-slate-800 dark:text-white hover:text-[#0F4C81] dark:hover:text-[#4FB3BF] transition-colors focus-visible:ring-2 focus-visible:ring-[#0F4C81] focus-visible:ring-inset"
+              aria-expanded={isOpen}
+              aria-controls={`faq-answer-${index}`}
             >
               <span className="pr-4">{item.question}</span>
               <div className={`p-1 rounded-full transition-colors duration-300 ${isOpen ? 'bg-[#E8F4FF]' : 'bg-slate-100'}`}>
@@ -45,12 +48,13 @@ export const Accordion: React.FC<AccordionProps> = ({ items }) => {
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
+                  id={`faq-answer-${index}`}
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
                 >
-                  <div className="px-6 pb-6 text-white/80 leading-relaxed text-[15px] border-t border-slate-100/50 pt-4">
+                  <div className="px-6 pb-6 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px] border-t border-slate-100/50 pt-4">
                     {item.answer}
                   </div>
                 </motion.div>

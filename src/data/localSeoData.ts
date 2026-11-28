@@ -105,13 +105,14 @@ export const emergencyContact = {
 };
 
 export const getDentistSchema = () => {
+  const siteUrl = 'https://grover-dental-care.vercel.app';
   return {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
     'name': "Dr Grover's Dental Care",
-    'image': 'https://dr-grovers-dental.grexa.site/',
-    '@id': 'https://dr-grovers-dental.grexa.site/#dentist',
-    'url': 'https://dr-grovers-dental.grexa.site',
+    'image': `${siteUrl}/hero.webp`,
+    '@id': `${siteUrl}/#dentist`,
+    'url': siteUrl,
     'telephone': '+91 9919974709',
     'priceRange': '₹₹',
     'address': {
@@ -155,6 +156,7 @@ export const getDentistSchema = () => {
 };
 
 export const getBreadcrumbSchema = (crumbs: { name: string; url: string }[]) => {
+  const siteUrl = 'https://grover-dental-care.vercel.app';
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -162,7 +164,7 @@ export const getBreadcrumbSchema = (crumbs: { name: string; url: string }[]) => 
       '@type': 'ListItem',
       'position': index + 1,
       'name': crumb.name,
-      'item': `https://dr-grovers-dental.grexa.site${crumb.url}`
+      'item': `${siteUrl}${crumb.url}`
     }))
   };
 };

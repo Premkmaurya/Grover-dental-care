@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useCallback, useContext, useState } from 'react';
 
 interface BookingData {
   name: string;
@@ -37,19 +37,19 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [bookingTime, setBookingTime] = useState('');
   const [lastBooking, setLastBooking] = useState<BookingData | null>(null);
 
-  const openBooking = (serviceName = '', doctorName = '') => {
+  const openBooking = useCallback((serviceName = '', doctorName = '') => {
     setSelectedService(serviceName);
     setSelectedDoctor(doctorName);
     setIsBookingOpen(true);
-  };
+  }, []);
 
-  const closeBooking = () => {
+  const closeBooking = useCallback(() => {
     setIsBookingOpen(false);
     setSelectedService('');
     setSelectedDoctor('');
     setBookingDate('');
     setBookingTime('');
-  };
+  }, []);
 
   const submitBooking = async (data: BookingData): Promise<boolean> => {
     // Simulate API call

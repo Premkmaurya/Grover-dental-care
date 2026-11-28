@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import clinicLogo from '../assets/logo.png';
 import { useBooking } from '../context/BookingContext';
 import { useTheme } from '../context/ThemeContext';
 import StaggeredMenu from './StaggeredMenu';
@@ -73,7 +72,7 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
             <div className="w-10 h-10 2xl:w-11 2xl:h-11 rounded-full bg-white flex items-center justify-center p-0.5 shadow-sm group-hover:scale-105 transition-transform duration-300 overflow-hidden border border-slate-200/40 shrink-0">
-              <img src={clinicLogo} alt="Dr Grover's Dental Care Logo" className="w-full h-full object-contain rounded-full" />
+              <img src="/logo.webp" alt="" width={256} height={256} className="w-full h-full object-contain rounded-full" />
             </div>
             <span className={`text-base 2xl:text-xl font-extrabold tracking-tight transition-colors whitespace-nowrap ${
               isHomeAndUnscrolled 

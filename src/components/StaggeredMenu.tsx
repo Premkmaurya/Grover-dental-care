@@ -1,9 +1,13 @@
 import React, { useCallback, useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import clinicLogo from '../assets/logo.png';
 import { gsap } from 'gsap';
 import { useTheme } from '../context/ThemeContext';
 import './StaggeredMenu.css';
+
+const prefersReducedMotion = () => (
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+);
 
 export interface StaggeredMenuItem {
   label: string;
@@ -187,6 +191,17 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   const playOpen = useCallback(() => {
     if (busyRef.current) return;
     busyRef.current = true;
+    if (prefersReducedMotion()) {
+      const panel = panelRef.current;
+      if (panel) {
+        gsap.set([panel, ...preLayerElsRef.current], { xPercent: 0 });
+        gsap.set(panel.querySelectorAll('.sm-panel-itemLabel'), { yPercent: 0, rotate: 0 });
+        gsap.set(panel.querySelectorAll('.sm-panel-list[data-numbering] .sm-panel-item'), { '--sm-num-opacity': 1 });
+      }
+      busyRef.current = false;
+      return;
+    }
+
     const tl = buildOpenTimeline();
     if (tl) {
       tl.eventCallback('onComplete', () => {
@@ -207,9 +222,17 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     const layers = preLayerElsRef.current;
     if (!panel) return;
 
+    const offscreen = position === 'left' ? -100 : 100;
+    if (prefersReducedMotion()) {
+      gsap.set([...layers, panel], { xPercent: offscreen });
+      gsap.set(panel.querySelectorAll('.sm-panel-itemLabel'), { yPercent: 140, rotate: 10 });
+      gsap.set(panel.querySelectorAll('.sm-panel-list[data-numbering] .sm-panel-item'), { '--sm-num-opacity': 0 });
+      busyRef.current = false;
+      return;
+    }
+
     const all = [...layers, panel];
     closeTweenRef.current?.kill();
-    const offscreen = position === 'left' ? -100 : 100;
     closeTweenRef.current = gsap.to(all, {
       xPercent: offscreen,
       duration: 0.32,
@@ -233,6 +256,10 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     const icon = iconRef.current;
     if (!icon) return;
     spinTweenRef.current?.kill();
+    if (prefersReducedMotion()) {
+      gsap.set(icon, { rotate: opening ? 225 : 0 });
+      return;
+    }
     if (opening) {
       spinTweenRef.current = gsap.to(icon, { rotate: 225, duration: 0.8, ease: 'power4.out', overwrite: 'auto' });
     } else {
@@ -244,9 +271,13 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     (opening: boolean) => {
       const btn = toggleBtnRef.current;
       if (!btn) return;
+      const targetColor = opening ? openMenuButtonColor : menuButtonColor;
+      if (prefersReducedMotion()) {
+        gsap.set(btn, { color: targetColor });
+        return;
+      }
       colorTweenRef.current?.kill();
       if (changeMenuColorOnOpen) {
-        const targetColor = opening ? openMenuButtonColor : menuButtonColor;
         colorTweenRef.current = gsap.to(btn, {
           color: targetColor,
           delay: 0.18,
@@ -287,6 +318,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     }
     if (last !== targetLabel) seq.push(targetLabel);
     seq.push(targetLabel);
+    if (prefersReducedMotion()) {
+      setTextLines([targetLabel, targetLabel]);
+      gsap.set(inner, { yPercent: 0 });
+      return;
+    }
     setTextLines(seq);
 
     gsap.set(inner, { yPercent: 0 });
@@ -328,6 +364,47 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   }, [playClose, animateIcon, animateColor, animateText, onMenuClose]);
 
   useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+
+    if (!open) {
+      if (panel.contains(document.activeElement)) toggleBtnRef.current?.focus();
+      return;
+    }
+
+    const getFocusableItems = () => Array.from(
+      panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+    );
+    getFocusableItems()[0]?.focus();
+
+    const handleMenuKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu();
+        toggleBtnRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusableItems();
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleMenuKeyDown);
+    return () => document.removeEventListener('keydown', handleMenuKeyDown);
+  }, [open, closeMenu]);
+
+  useEffect(() => {
     if (!closeOnClickAway || !open) return;
 
     const handleClickOutside = (event: MouseEvent) => {
@@ -364,12 +441,9 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     closeMenu();
   }, [location.pathname, closeMenu]);
 
-  let logoTextColor = '';
-  if (open) {
-    logoTextColor = theme === 'dark' ? 'text-white' : 'text-slate-900';
-  } else {
-    logoTextColor = isHomeAndUnscrolled ? 'text-white' : 'text-slate-900 dark:text-white';
-  }
+  const logoTextColor = open
+    ? (theme === 'dark' ? 'text-white' : 'text-slate-900')
+    : (isHomeAndUnscrolled ? 'text-white' : 'text-slate-900 dark:text-white');
 
   return (
     <div
@@ -381,7 +455,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       <div ref={preLayersRef} className="sm-prelayers" aria-hidden="true">
         {(() => {
           const raw = colors && colors.length ? colors.slice(0, 4) : ['#0F4C81', '#4FB3BF'];
-          let arr = [...raw];
+          const arr = [...raw];
           if (arr.length >= 3) {
             const mid = Math.floor(arr.length / 2);
             arr.splice(mid, 1);
@@ -395,17 +469,16 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           isScrolled && !open
             ? 'glass-navbar border-b border-slate-200/20 dark:border-slate-800/30 shadow-sm' 
             : 'bg-transparent'
-        }`} 
-        aria-label="Main navigation header"
+        }`}
       >
-        <div className="sm-logo" aria-label="Logo">
+        <div className="sm-logo">
           <Link 
             to="/" 
             className="flex items-center gap-3 group focus:outline-none"
             onClick={closeMenu}
           >
             <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center p-0.5 shadow-sm group-hover:scale-105 transition-transform duration-300 overflow-hidden border border-slate-200/40">
-              <img src={clinicLogo} alt="Dr Grover's Dental Care Logo" className="w-full h-full object-contain rounded-full" />
+              <img src="/logo.webp" alt="" width={256} height={256} className="w-full h-full object-contain rounded-full" />
             </div>
             <span className={`text-xl font-extrabold tracking-tight transition-colors ${logoTextColor}`}>
               Dr Grover's Dental Care
@@ -437,9 +510,16 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         </button>
       </header>
 
-      <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" aria-hidden={!open}>
+      <nav
+        id="staggered-menu-panel"
+        ref={panelRef}
+        className="staggered-menu-panel"
+        aria-label="Primary navigation"
+        aria-hidden={!open}
+        inert={!open}
+      >
         <div className="sm-panel-inner">
-          <ul className="sm-panel-list" role="list" data-numbering={displayItemNumbering || undefined}>
+          <ul className="sm-panel-list" data-numbering={displayItemNumbering || undefined}>
             {items && items.length ? (
               items.map((it, idx) => (
                 <li className="sm-panel-itemWrap" key={it.label + idx}>
@@ -478,7 +558,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             )}
           </ul>
         </div>
-      </aside>
+      </nav>
     </div>
   );
 };

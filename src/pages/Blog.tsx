@@ -7,7 +7,7 @@ import { blogPosts } from '../data/blogData';
 
 export const Blog: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'Orthodontics' | 'Implants' | 'Cosmetic'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'Endodontics' | 'Orthodontics' | 'Implants'>('all');
 
   const filteredPosts = blogPosts.filter((post) => {
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -19,7 +19,7 @@ export const Blog: React.FC = () => {
     return matchesSearch && matchesCategory;
   });
 
-  const categories = ['all', 'Endodontics', 'Implants', 'Orthodontics'];
+  const categories: typeof selectedCategory[] = ['all', 'Endodontics', 'Implants', 'Orthodontics'];
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28 pb-20">
@@ -51,7 +51,7 @@ export const Blog: React.FC = () => {
             {categories.map((cat, idx) => (
               <button
                 key={idx}
-                onClick={() => setSelectedCategory(cat as any)}
+                onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
                   selectedCategory === cat
                     ? 'bg-[#0F4C81] text-white'
@@ -68,11 +68,12 @@ export const Blog: React.FC = () => {
             <input
               type="text"
               placeholder="Search articles..."
+            aria-label="Search dental articles"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-xs dark:text-white"
             />
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+            <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
           </div>
 
         </div>
@@ -89,8 +90,11 @@ export const Blog: React.FC = () => {
                       <img 
                         src={post.image} 
                         alt={post.title} 
+                        width={1024}
+                        height={1024}
                         className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
                         loading="lazy"
+                        decoding="async"
                       />
                       <span className="absolute top-4 left-4 bg-[#0F4C81] text-white text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full shadow-md border border-white/10">
                         {post.category}
@@ -105,9 +109,9 @@ export const Blog: React.FC = () => {
 
                     {/* Content brief */}
                     <div className="px-6 pb-6 space-y-3">
-                      <h3 className="text-xl font-extrabold text-slate-800 dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#4FB3BF] transition-colors leading-tight">
+                      <h2 className="text-xl font-extrabold text-slate-800 dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#4FB3BF] transition-colors leading-tight">
                         {post.title}
-                      </h3>
+                      </h2>
                       <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed line-clamp-2">
                         {post.excerpt}
                       </p>

@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+const siteOrigin = 'https://grover-dental-care.vercel.app';
+
 interface SEOProps {
   title: string;
   description: string;
@@ -15,13 +17,12 @@ export const SEO: React.FC<SEOProps> = ({
   schemas = []
 }) => {
   const location = useLocation();
-  const canonicalUrl = `https://dr-grovers-dental.grexa.site${location.pathname}`;
+  const canonicalUrl = new URL(location.pathname, siteOrigin).href;
+  const socialImage = ogImage ? new URL(ogImage, siteOrigin).href : undefined;
 
   useEffect(() => {
-    // 1. Update Title
     document.title = title;
 
-    // 2. Update Meta Description
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
       metaDesc = document.createElement('meta');
@@ -30,7 +31,6 @@ export const SEO: React.FC<SEOProps> = ({
     }
     metaDesc.setAttribute('content', description);
 
-    // 3. Update Canonical Link
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
@@ -39,31 +39,35 @@ export const SEO: React.FC<SEOProps> = ({
     }
     canonicalLink.setAttribute('href', canonicalUrl);
 
-    // 4. Update OG Tags
-    const updateOrCreateMeta = (propertyType: 'property' | 'name', propertyValue: string, contentValue: string) => {
-      let meta = document.querySelector(`meta[${propertyType}="${propertyValue}"]`);
+    const updateOrCreateMeta = (attribute: 'property' | 'name', key: string, value: string) => {
+      let meta = document.querySelector(`meta[${attribute}="${key}"]`);
       if (!meta) {
         meta = document.createElement('meta');
-        meta.setAttribute(propertyType, propertyValue);
+        meta.setAttribute(attribute, key);
         document.head.appendChild(meta);
       }
-      meta.setAttribute('content', contentValue);
+      meta.setAttribute('content', value);
     };
 
-    updateOrCreateMeta('property', 'og:title', title);
-    updateOrCreateMeta('property', 'og:description', description);
-    updateOrCreateMeta('property', 'og:url', canonicalUrl);
-    
-    if (ogImage) {
-      updateOrCreateMeta('property', 'og:image', ogImage);
+    for (const [key, value] of Object.entries({
+      'og:title': title,
+      'og:description': description,
+      'og:url': canonicalUrl,
+      'twitter:title': title,
+      'twitter:description': description,
+      'twitter:url': canonicalUrl,
+    })) {
+      updateOrCreateMeta(key.startsWith('og:') ? 'property' : 'name', key, value);
     }
 
-    // 5. Update JSON-LD Schemas
-    // Remove existing dynamic schemas
+    if (socialImage) {
+      updateOrCreateMeta('property', 'og:image', socialImage);
+      updateOrCreateMeta('name', 'twitter:image', socialImage);
+    }
+
     const existingScripts = document.querySelectorAll('script[type="application/ld+json"].dynamic-schema');
     existingScripts.forEach(script => script.remove());
 
-    // Add new schemas
     schemas.forEach(schema => {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
@@ -72,7 +76,7 @@ export const SEO: React.FC<SEOProps> = ({
       document.head.appendChild(script);
     });
 
-  }, [title, description, canonicalUrl, ogImage, schemas]);
+  }, [title, description, canonicalUrl, socialImage, schemas]);
 
   return null;
 };

@@ -44,8 +44,11 @@ export const Doctors: React.FC = () => {
                   <img 
                     src={doc.image} 
                     alt={doc.name} 
+                    width={1024}
+                    height={1024}
                     className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent" />
                 </div>
@@ -53,10 +56,10 @@ export const Doctors: React.FC = () => {
                 {/* Details */}
                 <div className="p-6 flex-grow flex flex-col justify-between">
                   <div className="space-y-2">
-                    <h3 className="text-xl font-extrabold text-slate-800 dark:text-white leading-tight">
+                    <h2 className="text-xl font-extrabold text-slate-800 dark:text-white leading-tight">
                       {doc.name}
-                    </h3>
-                    <p className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">
+                    </h2>
+                    <p className="text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-widest">
                       {doc.qualification} &bull; {doc.specialization}
                     </p>
                     <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-3 pt-2 border-t border-slate-100 dark:border-slate-800/40">
@@ -66,7 +69,7 @@ export const Doctors: React.FC = () => {
 
                   <Link
                     to={`/doctors/${doc.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] hover:text-[#4FB3BF] dark:hover:text-[#E8F4FF] transition-colors mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/40 group/link"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] hover:text-[#0B3A63] dark:hover:text-[#E8F4FF] transition-colors mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/40 group/link"
                   >
                     View Doctor Profile & Schedule 
                     <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
@@ -109,7 +112,7 @@ export const Doctors: React.FC = () => {
                   <Star key={i} className="w-5 h-5 fill-current" />
                 ))}
               </div>
-              <h4 className="text-sm font-bold text-slate-800 dark:text-white">Exceptional Patient Trust</h4>
+              <h3 className="text-sm font-bold text-slate-800 dark:text-white">Exceptional Patient Trust</h3>
               <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">
                 "The cleanest and most technologically advanced practice I have ever visited. Staff are highly polite."
               </p>

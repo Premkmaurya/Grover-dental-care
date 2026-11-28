@@ -1,22 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { ShieldCheck, HeartHandshake, Award } from 'lucide-react';
 import SEO from '../components/SEO';
 import BookingForm from '../components/BookingForm';
-import SkeletonLoader from '../components/SkeletonLoader';
-import ScrollReveal from '../components/ScrollReveal';
 import { insurancePartners } from '../data/localSeoData';
 
 export const Appointment: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    // Simulate premium loading state
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 600); // 600ms load simulation
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28 pb-20">
       <SEO 
@@ -40,19 +28,9 @@ export const Appointment: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           
-          {/* Form Loader/Container */}
+          {/* Booking form */}
           <div className="lg:col-span-8">
-            {isLoading ? (
-              <div className="bg-white dark:bg-slate-800 p-10 rounded-3xl border border-slate-200/50 dark:border-slate-800 shadow-xl">
-                <SkeletonLoader type="text" count={2} />
-                <div className="h-4" />
-                <SkeletonLoader type="text" count={2} />
-              </div>
-            ) : (
-              <ScrollReveal direction="up">
-                <BookingForm />
-              </ScrollReveal>
-            )}
+            <BookingForm />
           </div>
 
           {/* Right Trust Column */}
@@ -60,9 +38,9 @@ export const Appointment: React.FC = () => {
             
             {/* Conversion trust points */}
             <div className="bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 rounded-3xl p-8 shadow-md space-y-6">
-              <h3 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+              <h2 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
                 <ShieldCheck className="w-6 h-6 text-[#4FB3BF]" /> Our Care Commitment
-              </h3>
+              </h2>
               
               <ul className="space-y-4">
                 {[
@@ -77,7 +55,7 @@ export const Appointment: React.FC = () => {
                         <Icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-slate-800 dark:text-white leading-none">{item.title}</h4>
+                        <h3 className="text-sm font-bold text-slate-800 dark:text-white leading-none">{item.title}</h3>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{item.desc}</p>
                       </div>
                     </li>
@@ -88,9 +66,9 @@ export const Appointment: React.FC = () => {
 
             {/* Insurance Acceptance Info */}
             <div className="bg-[#202A36] text-white rounded-3xl p-8 shadow-md">
-              <h3 className="text-lg font-bold mb-4 text-[#4FB3BF] flex items-center gap-2">
+              <h2 className="text-lg font-bold mb-4 text-[#4FB3BF] flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5" /> Payment & Support
-              </h3>
+              </h2>
               <p className="text-slate-300 text-xs leading-relaxed mb-6">
                 We accept multiple convenient payment modes and assist with insurance paperwork and receipts.
               </p>

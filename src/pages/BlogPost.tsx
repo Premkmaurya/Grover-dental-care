@@ -18,7 +18,7 @@ export const BlogPost: React.FC = () => {
   if (!post) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-32 pb-20 flex flex-col items-center justify-center px-8 text-center">
-        <h2 className="text-3xl font-bold text-slate-800 dark:text-white mb-2">Article Not Found</h2>
+        <h1 className="text-3xl font-bold text-slate-800 dark:text-white mb-2">Article Not Found</h1>
         <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-md">The article you are looking for does not exist or has been removed.</p>
         <Link to="/blog" className="px-6 py-3 rounded-full bg-[#0F4C81] text-white font-semibold hover:bg-[#0B3A63] transition-all">
           Return to Blog Hub
@@ -71,7 +71,10 @@ export const BlogPost: React.FC = () => {
           <img 
             src={post.image} 
             alt={post.title} 
+            width={1024}
+            height={1024}
             className="w-full h-full object-cover"
+            decoding="async"
           />
         </div>
 
@@ -83,9 +86,9 @@ export const BlogPost: React.FC = () => {
             {post.content.split('\n\n').map((paragraph, index) => {
               if (paragraph.trim().startsWith('###')) {
                 return (
-                  <h3 key={index} className="text-xl font-bold text-slate-800 dark:text-white mt-8 mb-4">
+                  <h2 key={index} className="text-xl font-bold text-slate-800 dark:text-white mt-8 mb-4">
                     {paragraph.replace('###', '').trim()}
-                  </h3>
+                  </h2>
                 );
               }
               if (paragraph.trim().startsWith('*')) {
@@ -108,7 +111,7 @@ export const BlogPost: React.FC = () => {
 
             {/* Tags footer */}
             <div className="pt-8 border-t border-slate-200/50 dark:border-slate-800 mt-10">
-              <h5 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Post Tags</h5>
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Post Tags</p>
               <div className="flex flex-wrap gap-2">
                 {post.tags.map((tag, i) => (
                   <span key={i} className="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-xl border border-slate-200/30 dark:border-slate-800">
@@ -124,9 +127,9 @@ export const BlogPost: React.FC = () => {
             
             {/* Consultation Widget */}
             <div className="bg-[#E8F4FF] dark:bg-slate-800/60 p-6 rounded-3xl border border-[#0F4C81]/10 dark:border-slate-800 shadow-md">
-              <h4 className="font-extrabold text-slate-800 dark:text-white text-base leading-snug">
+              <h2 className="font-extrabold text-slate-800 dark:text-white text-base leading-snug">
                 Need Specific Smile Advice?
-              </h4>
+              </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-2 mb-6">
                 Connect with our specialists online or schedule an in-office consult slot to analyze your tooth path.
               </p>
@@ -147,7 +150,7 @@ export const BlogPost: React.FC = () => {
                 </div>
               </div>
               <div>
-                <h4 className="font-extrabold text-slate-800 dark:text-white text-sm">Written By</h4>
+                <h2 className="font-extrabold text-slate-800 dark:text-white text-sm">Written By</h2>
                 <p className="text-[11px] text-[#4FB3BF] font-semibold mt-0.5">{post.author}</p>
                 <p className="text-[10px] text-slate-400 mt-2 leading-relaxed">Dental surgeon at Dr Grover's Dental Care contributing to patient education.</p>
               </div>

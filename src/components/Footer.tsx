@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ShieldCheck, Compass } from 'lucide-react';
 import { serviceAreas, insurancePartners } from '../data/localSeoData';
-import clinicLogo from '../assets/logo.png';
 
 export const Footer: React.FC = () => {
   return (
@@ -15,7 +14,7 @@ export const Footer: React.FC = () => {
         <div className="space-y-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center p-0.5 shadow-sm overflow-hidden">
-              <img src={clinicLogo} alt="Dr Grover's Dental Care Logo" className="w-full h-full object-contain rounded-full" />
+              <img src="/logo.webp" alt="" width={256} height={256} className="w-full h-full object-contain rounded-full" />
             </div>
             <span className="text-xl font-bold tracking-tight text-white">
               Dr Grover's Dental Care
@@ -54,7 +53,7 @@ export const Footer: React.FC = () => {
 
         {/* Quick Links Column */}
         <div>
-          <h4 className="text-lg font-bold mb-6 text-[#4FB3BF]">Quick Links</h4>
+          <h2 className="text-lg font-bold mb-6 text-[#4FB3BF]">Quick Links</h2>
           <ul className="space-y-3">
             {[
               { label: 'Home Page', path: '/' },
@@ -82,7 +81,7 @@ export const Footer: React.FC = () => {
 
         {/* Local Contact Info Column */}
         <div>
-          <h4 className="text-lg font-bold mb-6 text-[#4FB3BF]">Contact Us</h4>
+          <h2 className="text-lg font-bold mb-6 text-[#4FB3BF]">Contact Us</h2>
           <ul className="space-y-4 text-slate-300 text-sm">
             <li className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-[#4FB3BF] flex-shrink-0 mt-0.5" />
@@ -104,9 +103,9 @@ export const Footer: React.FC = () => {
 
           {/* Insurance & Payment Summary */}
           <div className="mt-6 pt-6 border-t border-slate-800">
-            <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-3">
               <ShieldCheck className="w-4 h-4 text-[#4FB3BF]" /> Payment & TPA Support
-            </h5>
+            </h3>
             <div className="flex flex-wrap gap-2">
               {insurancePartners.slice(0, 3).map((ins, idx) => (
                 <span key={idx} className="text-[10px] font-bold bg-slate-800 text-slate-300 px-2 py-1 rounded">
@@ -122,7 +121,7 @@ export const Footer: React.FC = () => {
 
         {/* Local SEO Details & Hours */}
         <div>
-          <h4 className="text-lg font-bold mb-6 text-[#4FB3BF]">Clinic Hours</h4>
+          <h2 className="text-lg font-bold mb-6 text-[#4FB3BF]">Clinic Hours</h2>
           <ul className="space-y-3 text-slate-300 text-sm mb-6">
             <li className="flex flex-col gap-0.5">
               <span className="text-xs text-slate-400">Mon - Fri:</span>
@@ -155,9 +154,9 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-8 pt-8 border-t border-slate-800 text-center md:flex md:justify-between text-xs text-slate-400 relative z-10">
         <p>&copy; {new Date().getFullYear()} Dr Grover's Dental Care. All rights reserved.</p>
         <div className="flex justify-center gap-6 mt-4 md:mt-0">
-          <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-          <a href="#" className="hover:text-white transition-colors">Patient Care Policy</a>
+          <span>Privacy Policy</span>
+          <span>Terms of Service</span>
+          <span>Patient Care Policy</span>
         </div>
       </div>
     </footer>

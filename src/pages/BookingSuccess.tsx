@@ -66,7 +66,7 @@ export const BookingSuccess: React.FC = () => {
         <div className="flex gap-3 text-left bg-amber-50 dark:bg-amber-950/20 border border-amber-200/40 dark:border-amber-900/20 p-5 rounded-2xl mb-8">
           <AlertTriangle className="w-6 h-6 text-amber-500 flex-shrink-0" />
           <div>
-            <h4 className="text-sm font-bold text-amber-800 dark:text-amber-300">Appointment Guidelines</h4>
+            <h2 className="text-sm font-bold text-amber-800 dark:text-amber-300">Appointment Guidelines</h2>
             <p className="text-xs text-amber-600 dark:text-amber-400/80 mt-1 leading-relaxed">
               Please arrive 10-15 minutes early to finalize dental history records. Bring your insurance PPO card if applicable. Cancellations require 24 hours notice.
             </p>

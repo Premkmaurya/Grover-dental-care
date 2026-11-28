@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Sparkles, ArrowRight, Shield, Award, CheckSquare, ShieldCheck, Microscope
@@ -15,21 +15,15 @@ import SharedCTA from '../components/SharedCTA';
 import { getDentistSchema } from '../data/localSeoData';
 
 // Import local assets
-import heroFallback from '../assets/images/hero_fallback.png';
-import beforeTeeth from '../assets/images/before_teeth.png';
-import afterTeeth from '../assets/images/after_teeth.png';
-import clinicOperatory from '../assets/images/clinic_1.jpg';
+import beforeTeeth from '../assets/images/before_teeth.webp';
+import afterTeeth from '../assets/images/after_teeth.webp';
+import clinicOperatory from '../assets/images/clinic_1.webp';
+import clinicOperatorySmall from '../assets/images/clinic_1-640.webp';
 
 export const Home: React.FC = () => {
   const { openBooking } = useBooking();
-  const [triggerCounts, setTriggerCounts] = useState(false);
-
-  useEffect(() => {
-    setTriggerCounts(true);
-  }, []);
-
-  const countPatients = useCountUp(3000, 2000, triggerCounts);
-  const countExperience = useCountUp(20, 1500, triggerCounts);
+  const countPatients = useCountUp(3000, 2000);
+  const countExperience = useCountUp(20, 1500);
 
   const featuredServices = [
     { id: 'root-canal', title: 'Root Canal Treatment', desc: 'Single and multiple-sitting painless root canals using modern rotary technology.', icon: Shield },
@@ -56,38 +50,33 @@ export const Home: React.FC = () => {
       <SEO 
         title="Dr Grover's Dental Care | Best Dental Clinic in Naka Hindola, Lucknow"
         description="Dr Grover's Dental Care in Naka Hindola, Lucknow is a trusted dental clinic for painless root canal treatment, dental implants, crowns, and family dental care. Over 20 years experience."
-        ogImage={heroFallback}
+        ogImage="/hero.webp"
         schemas={[dentistSchema]}
       />
 
       {/* SECTION 1 — HERO SECTION */}
       <div id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        
-        {/* Autoplay Video Background */}
         <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
+          <img
+            src="/hero.webp"
+            srcSet="/hero-640.webp 640w, /hero.webp 1024w"
+            sizes="100vw"
+            alt=""
+            width={1024}
+            height={1024}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
-            poster={heroFallback}
-          >
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-dentist-treating-a-patient-41582-large.mp4" type="video/mp4" />
-          </video>
-          {/* Overlay gradient */}
+          />
           <div className="absolute inset-0 hero-gradient" />
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-8 py-20 flex flex-col items-center text-center">
-          <ScrollReveal direction="up" delay={0.1}>
+        <div className="hero-enter relative z-10 max-w-7xl mx-auto px-8 py-20 flex flex-col items-center text-center">
             <span className="inline-block text-xs font-bold tracking-widest text-[#4FB3BF] uppercase mb-4">
               PAIN-FREE DENTAL CARE // 20+ YEARS
             </span>
-          </ScrollReveal>
 
-          <ScrollReveal direction="up" delay={0.25}>
             <h1 className="flex flex-col items-center tracking-tighter leading-none mb-6">
               <span className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-slate-200">
                 Healthy.
@@ -96,16 +85,12 @@ export const Home: React.FC = () => {
                 Confident Smiles.
               </span>
             </h1>
-          </ScrollReveal>
 
-          <ScrollReveal direction="up" delay={0.4}>
             <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mb-8 leading-relaxed">
               Dr Grover's Dental Care in Naka Hindola, Lucknow is a trusted clinic for painless root canal treatments, dental implants, zirconia crowns, and gentle family dental care.
             </p>
-          </ScrollReveal>
 
           {/* CTA Buttons */}
-          <ScrollReveal direction="up" delay={0.5}>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
               <button
                 onClick={() => openBooking()}
@@ -120,10 +105,8 @@ export const Home: React.FC = () => {
                 View Services
               </Link>
             </div>
-          </ScrollReveal>
 
           {/* Trust Indicators */}
-          <ScrollReveal direction="up" delay={0.6}>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl w-full">
               {[
                 { value: `${countPatients.toLocaleString()}+`, label: 'Happy Patients' },
@@ -135,12 +118,11 @@ export const Home: React.FC = () => {
                   key={idx} 
                   className="bg-slate-950/40 backdrop-blur-md px-4 py-6 rounded-2xl border border-white/10 text-center shadow-sm hover:translate-y-[-4px] transition-transform duration-300"
                 >
-                  <h4 className="text-2xl md:text-3xl font-extrabold text-[#4FB3BF]">{card.value}</h4>
+                  <p className="text-2xl md:text-3xl font-extrabold text-[#4FB3BF]">{card.value}</p>
                   <p className="text-[10px] font-bold text-slate-300 mt-1.5 uppercase tracking-wider">{card.label}</p>
                 </div>
               ))}
             </div>
-          </ScrollReveal>
         </div>
       </div>
 
@@ -150,7 +132,7 @@ export const Home: React.FC = () => {
           
           <div className="text-center max-w-2xl mx-auto mb-16">
             <ScrollReveal direction="up">
-              <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">Featured Treatments</span>
+              <span className="text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-widest">Featured Treatments</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight mt-2 mb-4">
                 Specialized Dental Care
               </h2>
@@ -179,9 +161,10 @@ export const Home: React.FC = () => {
                     </div>
                     <Link
                       to={`/services/${service.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] hover:text-[#4FB3BF] dark:hover:text-white transition-colors group mt-auto"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] hover:text-[#0B3A63] dark:hover:text-white transition-colors group mt-auto"
+                      aria-label={`Learn more about ${service.title}`}
                     >
-                      Learn More 
+                      Learn about {service.title}
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </div>
@@ -194,7 +177,7 @@ export const Home: React.FC = () => {
             <ScrollReveal direction="up">
               <Link 
                 to="/services" 
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#0F4C81] dark:text-[#4FB3BF] hover:text-[#4FB3BF] dark:hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#0F4C81] dark:text-[#4FB3BF] hover:text-[#0B3A63] dark:hover:text-white transition-colors"
               >
                 Explore All Services <ArrowRight className="w-4.5 h-4.5" />
               </Link>
@@ -209,7 +192,7 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">Excellence in Dentistry</span>
+              <span className="text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-widest">Excellence in Dentistry</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white leading-tight">
                 Why Dr Grover's Dental Care is Trusted Across Lucknow
               </h2>
@@ -226,7 +209,7 @@ export const Home: React.FC = () => {
                         <Icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="font-bold text-slate-800 dark:text-white text-sm">{hl.title}</h4>
+                        <h3 className="font-bold text-slate-800 dark:text-white text-sm">{hl.title}</h3>
                         <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">{hl.desc}</p>
                       </div>
                     </div>
@@ -238,9 +221,14 @@ export const Home: React.FC = () => {
             <div className="lg:col-span-6 rounded-3xl overflow-hidden aspect-[4/3] shadow-xl border border-slate-200/50 dark:border-slate-800">
               <img 
                 src={clinicOperatory} 
+                srcSet={`${clinicOperatorySmall} 640w, ${clinicOperatory} 1200w`}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 alt="Dr Grover's Dental Care Operatory" 
+                width={1200}
+                height={2134}
                 className="w-full h-full object-cover"
                 loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -253,7 +241,7 @@ export const Home: React.FC = () => {
         <div className="max-w-4xl mx-auto px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <ScrollReveal direction="up">
-              <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">Real Results</span>
+              <span className="text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-widest">Real Results</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight mt-2 mb-4">
                 Smile Restorations
               </h2>
@@ -279,7 +267,7 @@ export const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <ScrollReveal direction="up">
-              <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">Patient Reviews</span>
+              <span className="text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-widest">Patient Reviews</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight mt-2">
                 What Our Patients Say
               </h2>
@@ -309,7 +297,7 @@ export const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <ScrollReveal direction="up">
-              <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">FAQ</span>
+              <span className="text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] uppercase tracking-widest">FAQ</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white mt-2 mb-4">
                 Common Questions Answered
               </h2>

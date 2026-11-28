@@ -11,9 +11,8 @@ export interface BlogPostItem {
   tags: string[];
 }
 
-import blog1Img from '../assets/images/gallery_2.png';
-import blog2Img from '../assets/images/gallery_1.png';
-import blog3Img from '../assets/images/hero_fallback.png';
+import blog1Img from '../assets/images/gallery_2.webp';
+import blog2Img from '../assets/images/gallery_1.webp';
 
 export const blogPosts: BlogPostItem[] = [
   {
@@ -75,7 +74,7 @@ Unlike removable dentures or traditional bridges that rely on neighboring teeth,
     readTime: '4 min read',
     date: 'October 28, 2026',
     author: 'Dr. Sulabh Grover',
-    image: blog3Img,
+    image: '/hero.webp',
     tags: ['Orthodontics', 'Clear Aligners', 'Braces', 'Smile Design', 'Lucknow'],
     content: `
 A straight, harmonious smile not only enhances self-confidence but also makes teeth significantly easier to clean, reducing the risk of plaque buildup and gum inflammation.

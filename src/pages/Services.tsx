@@ -20,6 +20,12 @@ export const Services: React.FC = () => {
     if (activeCategory === 'all') return true;
     return getCategoryClass(service.id) === activeCategory;
   });
+  const categories: { label: string; value: typeof activeCategory }[] = [
+    { label: 'All Services', value: 'all' },
+    { label: 'Preventive Care', value: 'preventive' },
+    { label: 'Cosmetic Makeovers', value: 'cosmetic' },
+    { label: 'Surgical Restorations', value: 'surgical' },
+  ];
 
   const priceGuides = [
     { name: 'Teeth Cleaning & Scaling', cost: 'Consultation Based', time: '30 - 45 mins' },
@@ -53,15 +59,10 @@ export const Services: React.FC = () => {
 
         {/* Filter categories tabs */}
         <div className="flex justify-center gap-2 md:gap-4 mb-12 overflow-x-auto pb-2 no-scrollbar">
-          {[
-            { label: 'All Services', value: 'all' },
-            { label: 'Preventive Care', value: 'preventive' },
-            { label: 'Cosmetic Makeovers', value: 'cosmetic' },
-            { label: 'Surgical Restorations', value: 'surgical' },
-          ].map((tab, idx) => (
+          {categories.map((tab) => (
             <button
-              key={idx}
-              onClick={() => setActiveCategory(tab.value as any)}
+              key={tab.value}
+              onClick={() => setActiveCategory(tab.value)}
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${
                 activeCategory === tab.value
                   ? 'bg-[#0F4C81] text-white shadow-md'
@@ -86,9 +87,9 @@ export const Services: React.FC = () => {
                   <div className="w-12 h-12 rounded-2xl bg-[#E8F4FF] dark:bg-[#0F4C81]/30 text-[#0F4C81] dark:text-[#4FB3BF] flex items-center justify-center flex-shrink-0">
                     <Heart className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-extrabold text-slate-800 dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#4FB3BF] transition-colors leading-tight">
+                  <h2 className="text-xl font-extrabold text-slate-800 dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#4FB3BF] transition-colors leading-tight">
                     {service.title}
-                  </h3>
+                  </h2>
                   <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed line-clamp-3 pt-2 border-t border-slate-100 dark:border-slate-800/40">
                     {service.description}
                   </p>
@@ -96,9 +97,10 @@ export const Services: React.FC = () => {
 
                 <Link
                   to={`/services/${service.id}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] hover:text-[#4FB3BF] dark:hover:text-[#E8F4FF] transition-colors mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/40 group/link"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] hover:text-[#0B3A63] dark:hover:text-[#E8F4FF] transition-colors mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/40 group/link"
+                  aria-label={`Learn more about ${service.title}`}
                 >
-                  Learn More 
+                  Learn more about {service.title}
                   <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -124,7 +126,7 @@ export const Services: React.FC = () => {
                 className="flex justify-between items-center p-5 bg-slate-50 dark:bg-slate-900 border border-slate-200/30 dark:border-slate-800/40 rounded-2xl"
               >
                 <div>
-                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">{guide.name}</h4>
+                  <h3 className="font-bold text-slate-800 dark:text-white text-sm">{guide.name}</h3>
                   <p className="text-[10px] text-slate-400 font-semibold mt-0.5">Average duration: {guide.time}</p>
                 </div>
                 <div className="text-right">

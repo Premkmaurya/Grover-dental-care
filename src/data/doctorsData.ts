@@ -1,6 +1,6 @@
-import doctor1Img from '../assets/images/doctor_1.png';
-import doctor2Img from '../assets/images/doctor_2.png';
-import doctor3Img from '../assets/images/doctor_3.png';
+import doctor1Img from '../assets/images/doctor_1.webp';
+import doctor2Img from '../assets/images/doctor_2.webp';
+import doctor3Img from '../assets/images/doctor_3.webp';
 
 export interface DoctorItem {
   id: string;

@@ -30,11 +30,19 @@ const ReviewCard: React.FC<ReviewCardProps> = ({ review, isActive = false, onSel
           : 'cursor-pointer border-slate-200 bg-white text-slate-700 hover:-translate-y-1 hover:border-[#4FB3BF]/60 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800',
       ].join(' ')}
       onClick={onSelect}
+      role={onSelect ? 'button' : undefined}
+      tabIndex={onSelect ? 0 : undefined}
+      onKeyDown={onSelect ? (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onSelect();
+        }
+      } : undefined}
     >
       {isActive ? (
         <Quote className="mb-5 h-8 w-8 text-[#4FB3BF]" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
       ) : (
-        <div className="mb-5 flex gap-1 text-amber-400" aria-label="5 out of 5 stars">
+        <div className="mb-5 flex gap-1 text-amber-400" role="img" aria-label={`${review.rating} out of 5 stars`}>
           {Array.from({ length: 5 }).map((_, index) => (
             <Star key={index} className="h-4 w-4 fill-current" />
           ))}
@@ -49,7 +57,7 @@ const ReviewCard: React.FC<ReviewCardProps> = ({ review, isActive = false, onSel
       </p>
 
       {isActive && (
-        <div className="mt-5 flex gap-1 text-amber-400" aria-label="5 out of 5 stars">
+        <div className="mt-5 flex gap-1 text-amber-400" role="img" aria-label={`${review.rating} out of 5 stars`}>
           {Array.from({ length: 5 }).map((_, index) => (
             <Star key={index} className="h-4 w-4 fill-current" />
           ))}
@@ -106,6 +114,7 @@ export const StaggerTestimonials: React.FC = () => {
     <div className="w-full">
       <div
         className="grid items-stretch gap-5 md:grid-cols-[0.85fr_1.3fr_0.85fr]"
+        role="group"
         aria-live="polite"
         aria-label={`Patient review ${activeIndex + 1} of ${googleReviews.length}`}
       >
@@ -138,7 +147,7 @@ export const StaggerTestimonials: React.FC = () => {
           <ChevronLeft className="h-5 w-5" />
         </button>
 
-        <div className="flex items-center gap-2" aria-label="Choose testimonial">
+        <div className="flex items-center gap-2" role="group" aria-label="Choose testimonial">
           {googleReviews.map((review, index) => (
             <button
               type="button"

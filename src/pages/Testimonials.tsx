@@ -30,9 +30,9 @@ export const Testimonials: React.FC = () => {
 
         {/* Top Featured Reviews Carousel */}
         <div className="mb-24">
-          <h3 className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-8">
+          <h2 className="text-center text-xs font-bold uppercase tracking-widest text-slate-500 mb-8">
             Featured Transformations
-          </h3>
+          </h2>
           <ScrollReveal>
             <StaggerTestimonials />
           </ScrollReveal>
@@ -82,7 +82,7 @@ export const Testimonials: React.FC = () => {
 
                   <div className="flex items-center gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/40">
                     <div>
-                      <h4 className="text-sm font-bold text-slate-800 dark:text-white">{rev.author}</h4>
+                      <h3 className="text-sm font-bold text-slate-800 dark:text-white">{rev.author}</h3>
                       <p className="text-[10px] text-slate-400 font-semibold">{rev.date} &bull; Verified Google Patient</p>
                     </div>
                   </div>

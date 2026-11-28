@@ -5,7 +5,8 @@ import ScrollReveal from '../components/ScrollReveal';
 import SharedCTA from '../components/SharedCTA';
 import { serviceAreas, nearbyLocations } from '../data/localSeoData';
 
-import clinicImg from '../assets/images/clinic_1.jpg';
+import clinicImg from '../assets/images/clinic_1.webp';
+import clinicImgSmall from '../assets/images/clinic_1-640.webp';
 
 export const About: React.FC = () => {
   const values = [
@@ -46,9 +47,14 @@ export const About: React.FC = () => {
           <div className="lg:col-span-5 rounded-[32px] overflow-hidden aspect-[4/3] shadow-xl border border-slate-200/50 dark:border-slate-800">
             <img 
               src={clinicImg} 
+              srcSet={`${clinicImgSmall} 640w, ${clinicImg} 1200w`}
+              sizes="(min-width: 1024px) 42vw, 100vw"
               alt="Dr Grover's Dental Care Treatment Operatory" 
+              width={1200}
+              height={2134}
               className="w-full h-full object-cover"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
