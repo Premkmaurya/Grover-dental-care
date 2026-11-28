@@ -12,8 +12,8 @@ export const Doctors: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28">
       <SEO 
-        title="Meet Our Board-Certified Dentist Specialists | SmileCare"
-        description="Learn about our lead dentist implantologists, Invisalign specialists, and cosmetic dental surgeons. Over 15+ years experience."
+        title="Our Dental Surgeons & Specialists | Dr Grover's Dental Care Lucknow"
+        description="Meet the experienced dental surgeons and practitioners at Dr Grover's Dental Care in Naka Hindola, Lucknow. Over 20 years of clinical excellence."
       />
 
       <div className="max-w-7xl mx-auto px-8 py-12">
@@ -82,18 +82,18 @@ export const Doctors: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <h2 className="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-                Our Accreditations & Standards
+                Our Clinical Standards & Protocols
               </h2>
               <p className="text-slate-550 dark:text-slate-400 text-sm leading-relaxed">
-                SmileCare is fully accredited and maintains surgical sterilization processes exceeding standard OSHA regulations. Our practitioners undergo annual post-graduate training at leading dental institutions.
+                Dr Grover's Dental Care adheres to high clinical standards and strict sterilization protocols. Our practitioners focus on gentle, pain-free techniques and identifying root causes to deliver lasting oral health.
               </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  'American Board of Oral Surgery Accredited',
-                  'Invisalign Diamond Elite Certified Providers',
-                  'American Academy of Cosmetic Dentistry Accredited',
-                  'OSHA Sterile Sterilization Surpassed'
+                  'Strict Sterilization & Disinfection Protocols',
+                  'Modern Rotary Endodontic Equipment',
+                  'Biocompatible Titanium & Zirconia Materials',
+                  'Over 20+ Years Clinical Dentistry Experience'
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300">
                     <ShieldCheck className="w-4 h-4 text-[#4FB3BF]" />

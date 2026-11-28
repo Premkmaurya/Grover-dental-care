@@ -7,7 +7,7 @@ export const NotFound: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-32 pb-20 px-8 flex flex-col items-center justify-center text-center">
       <SEO 
-        title="Page Not Found | SmileCare Dental"
+        title="Page Not Found | Dr Grover's Dental Care"
         description="We couldn't find the page you are looking for. Please search our dental clinic directory or return home."
       />
 

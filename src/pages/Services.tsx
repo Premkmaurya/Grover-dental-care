@@ -22,19 +22,19 @@ export const Services: React.FC = () => {
   });
 
   const priceGuides = [
-    { name: 'Routine Cleaning & Exam', cost: '$150 - $250', time: '45 mins' },
-    { name: 'Professional Teeth Whitening', cost: '$400 - $600', time: '60 mins' },
-    { name: 'Porcelain Veneers (Per Tooth)', cost: '$1,000 - $2,000', time: '2 visits' },
-    { name: 'Invisalign Aligners Plan', cost: '$4,000 - $6,500', time: '12-18 mos' },
-    { name: 'Dental Implants Restoration', cost: '$2,500 - $4,500', time: 'Multi-visit' },
-    { name: 'Root Canal Therapy', cost: '$800 - $1,200', time: '60 mins' }
+    { name: 'Teeth Cleaning & Scaling', cost: 'Consultation Based', time: '30 - 45 mins' },
+    { name: 'Teeth Whitening Treatment', cost: 'Consultation Based', time: '45 - 60 mins' },
+    { name: 'Zirconia & Ceramic Crowns', cost: 'Consultation Based', time: '2 visits' },
+    { name: 'Clear Aligners & Orthodontics', cost: 'Consultation Based', time: 'Custom Plan' },
+    { name: 'Dental Implants Restoration', cost: 'Consultation Based', time: 'Multi-stage' },
+    { name: 'Painless Root Canal Therapy', cost: 'Consultation Based', time: 'Single / Multi' }
   ];
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28">
       <SEO 
-        title="Premium Dental Services & Prices | SmileCare"
-        description="Explore teeth whitening, dental implants, Invisalign aligners, veneers, root canals, and pediatric care at SmileCare. Review our transparent price guide."
+        title="Dental Treatments & Services | Dr Grover's Dental Care Lucknow"
+        description="Explore painless root canal treatments, dental implants, teeth cleaning, crowns, orthodontic aligners, and pediatric care at Dr Grover's Dental Care in Lucknow."
       />
 
       <div className="max-w-7xl mx-auto px-8 py-12">
@@ -110,10 +110,10 @@ export const Services: React.FC = () => {
         <div className="bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 rounded-[32px] p-8 md:p-10 shadow-md mb-16">
           <div className="text-center max-w-lg mx-auto mb-10">
             <h2 className="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-white">
-              Estimated Price Guide
+              Treatment Procedure Guide
             </h2>
             <p className="text-slate-400 dark:text-slate-500 text-xs font-semibold mt-1">
-              Transparent, upfront estimated dental costs before insurance copays.
+              Estimated procedure durations and consultation-based treatment guidance.
             </p>
           </div>
 
@@ -125,17 +125,17 @@ export const Services: React.FC = () => {
               >
                 <div>
                   <h4 className="font-bold text-slate-800 dark:text-white text-sm">{guide.name}</h4>
-                  <p className="text-[10px] text-slate-400 font-semibold mt-0.5">Average time: {guide.time}</p>
+                  <p className="text-[10px] text-slate-400 font-semibold mt-0.5">Average duration: {guide.time}</p>
                 </div>
                 <div className="text-right">
-                  <span className="font-extrabold text-[#0F4C81] dark:text-[#4FB3BF] text-base">{guide.cost}</span>
+                  <span className="font-extrabold text-[#0F4C81] dark:text-[#4FB3BF] text-sm">{guide.cost}</span>
                 </div>
               </div>
             ))}
           </div>
 
           <p className="text-[10px] text-slate-400 dark:text-slate-500 text-center mt-6 leading-relaxed">
-            * Final costs are determined during the clinical consult. Copays depend on individual insurance policies.
+            * Treatment plans and estimates are provided transparently during clinical consultation following an in-person dental examination.
           </p>
         </div>
 

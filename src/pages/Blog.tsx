@@ -19,13 +19,13 @@ export const Blog: React.FC = () => {
     return matchesSearch && matchesCategory;
   });
 
-  const categories = ['all', 'Orthodontics', 'Implants', 'Cosmetic'];
+  const categories = ['all', 'Endodontics', 'Implants', 'Orthodontics'];
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28 pb-20">
       <SEO 
-        title="Dental Health Blog & Smile Tips | SmileCare"
-        description="Explore articles on orthodontics, dental implants, porcelain veneers, teeth whitening, and hygiene care written by our specialists."
+        title="Dental Health Blog & Advice | Dr Grover's Dental Care Lucknow"
+        description="Read educational dental articles on painless root canals, dental implants, clear aligners, and oral health tips from our Lucknow dentists."
       />
 
       <div className="max-w-7xl mx-auto px-8">
@@ -36,7 +36,7 @@ export const Blog: React.FC = () => {
             <BookOpen className="w-4 h-4" /> Dental Education
           </span>
           <h1 className="text-4xl md:text-5xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-            SmileCare Resource Hub
+            Dr Grover's Dental Care Resource Hub
           </h1>
           <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
             Read dental articles, procedure overviews, and tips to maintain excellent gum health and teeth alignment.

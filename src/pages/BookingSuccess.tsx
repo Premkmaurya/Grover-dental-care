@@ -20,8 +20,8 @@ export const BookingSuccess: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-32 pb-20 px-8 flex flex-col items-center">
       <SEO 
-        title="Appointment Confirmed | SmileCare Premium Practice"
-        description="Your SmileCare dental appointment has been successfully scheduled. Review your consultation slot here."
+        title="Appointment Confirmed | Dr Grover's Dental Care Lucknow"
+        description="Your appointment at Dr Grover's Dental Care has been successfully scheduled. Review your consultation slot here."
       />
 
       <div className="max-w-2xl w-full bg-white dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden p-8 md:p-12 text-center">

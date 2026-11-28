@@ -15,7 +15,7 @@ export const SEO: React.FC<SEOProps> = ({
   schemas = []
 }) => {
   const location = useLocation();
-  const canonicalUrl = `https://smilecare-dental.com${location.pathname}`;
+  const canonicalUrl = `https://dr-grovers-dental.grexa.site${location.pathname}`;
 
   useEffect(() => {
     // 1. Update Title

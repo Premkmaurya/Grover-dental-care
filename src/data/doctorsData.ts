@@ -16,64 +16,76 @@ export interface DoctorItem {
 }
 
 export const doctorsData: Record<string, DoctorItem> = {
-  'dr-alexander-adams': {
-    id: 'dr-alexander-adams',
-    name: 'Dr. Alexander Adams',
-    qualification: 'DDS, MS',
-    experience: '15+ Years',
-    specialization: 'Implantology & Oral Surgery',
+  'dr-rohit-grover': {
+    id: 'dr-rohit-grover',
+    name: 'Dr. Rohit Grover',
+    qualification: 'Dental Surgeon',
+    experience: '20+ Years',
+    specialization: 'Root Canal, Implants & Restorative Dentistry',
     image: doctor1Img,
-    bio: 'Dr. Alexander Adams is a double board-certified oral surgeon specializing in dental implants and computer-guided surgery. He earned his Doctor of Dental Surgery (DDS) degree from Columbia University and went on to complete his residency in Oral and Maxillofacial Surgery. Dr. Adams is recognized for his contributions to digital diagnostic workflows and advanced pain-free tooth restoration.',
+    bio: "Dr. Rohit Grover leads Dr Grover's Dental Care in Lucknow with over 20 years of clinical practice. He specializes in single and multi-sitting painless rotary root canals, dental implants, and restorative treatments, focusing on patient comfort and preserving natural tooth structure.",
     credentials: [
-      'Doctor of Dental Surgery (DDS) - Columbia University College of Dental Medicine',
-      'Master of Science (MS) in Oral Surgery - Columbia University Graduate School',
-      'Diplomate, American Board of Oral and Maxillofacial Surgery',
-      'Fellow, International Congress of Oral Implantologists (ICOI)'
+      "Senior Dental Practitioner — Dr Grover's Dental Care",
+      'Specialist in Modern Rotary Endodontics & Painless Root Canal',
+      'Advanced Dental Implant Restorations & Prosthetics',
+      'Over 20+ Years of Clinical Dental Practice in Lucknow'
     ],
-    schedule: ['Monday (09:00 AM - 05:00 PM)', 'Wednesday (09:00 AM - 05:00 PM)', 'Friday (08:00 AM - 03:00 PM)'],
+    schedule: [
+      'Monday - Friday (10:00 AM - 02:00 PM, 05:00 PM - 09:00 PM)',
+      'Saturday (01:00 PM - 07:00 PM)',
+      'Sunday (01:00 PM - 07:00 PM)'
+    ],
     faq: [
-      { q: 'What type of implant systems does Dr. Adams use?', a: 'Dr. Adams uses only premium bio-compatible titanium and zirconia implant systems from industry leaders Nobel Biocare and Straumann.' },
-      { q: 'Does Dr. Adams perform extractions?', a: 'Yes. Dr. Adams specializes in single and full-arch extractions, including complex surgical wisdom teeth removals under sedation.' }
+      { q: 'What approach does Dr. Rohit Grover take for root canals?', a: 'Dr. Rohit Grover utilizes modern rotary endodontic equipment to perform efficient, comfortable, and pain-free single or multiple-sitting root canal procedures.' },
+      { q: 'Are dental implant consultations available?', a: 'Yes. Dr. Rohit Grover provides complete evaluations for permanent tooth replacement with high-quality dental implants and crowns.' }
     ]
   },
-  'dr-sarah-chen': {
-    id: 'dr-sarah-chen',
-    name: 'Dr. Sarah Chen',
-    qualification: 'DDS, MS',
-    experience: '10+ Years',
-    specialization: 'Orthodontics & Invisalign Specialist',
+  'dr-shivanjali': {
+    id: 'dr-shivanjali',
+    name: 'Dr. Shivanjali',
+    qualification: 'Dental Surgeon',
+    experience: 'Senior Dental Surgeon',
+    specialization: 'Oral Surgery, Extractions & Patient Care',
     image: doctor2Img,
-    bio: 'Dr. Sarah Chen is a leading provider of Invisalign treatments and orthodontic options for children, teens, and adults. After obtaining her dental credentials at UCLA, she pursued a three-year orthodontic residency. She is passionate about utilizing 3D digital imaging to craft customized, comfortable aligner trajectories.',
+    bio: "Dr. Shivanjali is known for her gentle, empathetic nature and patient-centered approach at Dr Grover's Dental Care. She specializes in safe and comfortable tooth extractions, preventive dentistry, and identifying root causes to deliver reassuring, stress-free care.",
     credentials: [
-      'Doctor of Dental Surgery (DDS) - UCLA School of Dentistry',
-      'Certificate in Orthodontics and Dentofacial Orthopedics - UCLA Health',
-      'Invisalign Diamond Top Provider Award Recipient',
-      'Member, American Association of Orthodontists (AAO)'
+      "Consultant Dental Surgeon — Dr Grover's Dental Care",
+      'Specialist in Painless Tooth Extractions & Oral Care',
+      'Preventive Dental Health & Patient Counseling',
+      'Dedicated to Empathetic, Gentle Patient Treatment'
     ],
-    schedule: ['Tuesday (08:00 AM - 06:00 PM)', 'Thursday (08:00 AM - 06:00 PM)', 'Saturday (09:00 AM - 04:00 PM)'],
+    schedule: [
+      'Monday - Friday (10:00 AM - 02:00 PM, 05:00 PM - 09:00 PM)',
+      'Saturday (01:00 PM - 07:00 PM)',
+      'Sunday (01:00 PM - 07:00 PM)'
+    ],
     faq: [
-      { q: 'Is Dr. Chen certified to perform Invisalign?', a: 'Yes. Dr. Chen is an official Invisalign Diamond Elite provider, ranking in the top tier of Invisalign specialists nationwide.' },
-      { q: 'Does Dr. Chen treat pediatric orthodontic cases?', a: 'Absolutely. She manages early interceptive orthodontics (Phase 1) for children starting from age 7.' }
+      { q: 'How does Dr. Shivanjali ensure comfortable extractions?', a: 'Dr. Shivanjali emphasizes gentle technique, thorough local anesthesia, and clear patient guidance to ensure extractions are stress-free and smooth.' },
+      { q: 'Does Dr. Shivanjali treat pediatric dental cases?', a: 'Yes, she provides gentle checkups, habit counseling, and preventive oral care for children in a reassuring environment.' }
     ]
   },
-  'dr-marcus-miller': {
-    id: 'dr-marcus-miller',
-    name: 'Dr. Marcus Miller',
-    qualification: 'DDS',
-    experience: '12+ Years',
-    specialization: 'Aesthetic & Cosmetic Dentistry',
+  'dr-sulabh-grover': {
+    id: 'dr-sulabh-grover',
+    name: 'Dr. Sulabh Grover',
+    qualification: 'Orthodontist',
+    experience: 'Specialist Orthodontist',
+    specialization: 'Orthodontics & Clear Aligners',
     image: doctor3Img,
-    bio: 'Dr. Marcus Miller is a dedicated cosmetic dentist known for his smile designs and porcelain veneer restorations. Graduating from NYU College of Dentistry, he has spent over a decade refining the science of tooth bonding and aesthetic ceramic applications. He focuses on restoring natural facial harmony through customized veneers.',
+    bio: "Dr. Sulabh Grover provides specialized orthodontic care across Grover dental practices in Lucknow. He focuses on modern alignment solutions including clear aligners, ceramic braces, and conventional braces for children and adults to achieve natural, confident smiles.",
     credentials: [
-      'Doctor of Dental Surgery (DDS) - New York University College of Dentistry',
-      'Accredited Member, American Academy of Cosmetic Dentistry (AACD)',
-      'Post-graduate Certificate in Advanced Aesthetics - NYU Dentistry',
-      'Voted Top Cosmetic Dentist in NY Metropolitan Area'
+      'Consultant Orthodontist',
+      'Specialist in Clear Aligners & Invisible Braces',
+      'Dentofacial Orthopedics & Malocclusion Correction',
+      'Comprehensive Smile Design and Tooth Straightening'
     ],
-    schedule: ['Monday (10:00 AM - 07:00 PM)', 'Wednesday (10:00 AM - 07:00 PM)', 'Thursday (09:00 AM - 05:00 PM)'],
+    schedule: [
+      'Monday - Friday (10:00 AM - 02:00 PM, 05:00 PM - 09:00 PM)',
+      'Saturday (01:00 PM - 07:00 PM)',
+      'Sunday (01:00 PM - 07:00 PM)'
+    ],
     faq: [
-      { q: 'Can Dr. Miller create mockups of my veneers before bonding?', a: 'Yes. Dr. Miller utilizes Digital Smile Design (DSD) to present a 3D digital mockup and a physical temp trial so you can preview your smile.' },
-      { q: 'Does Dr. Miller perform composite teeth bonding?', a: 'Yes. Dr. Miller offers high-resolution composite bonding for minor chips and gaps, completed in a single appointment.' }
+      { q: 'What types of braces are offered?', a: 'Dr. Sulabh Grover consults on metal braces, aesthetic ceramic braces, and removable clear aligners tailored to patient needs.' },
+      { q: 'Who is eligible for clear aligners?', a: 'Both teenagers and adults with crowding, spacing, or bite issues can be assessed for clear aligner treatment.' }
     ]
   }
 };
@@ -83,15 +95,23 @@ export const getDoctorSchema = (doc: DoctorItem) => {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
     'name': doc.name,
-    'jobTitle': 'Specialist Dentist',
+    'jobTitle': doc.qualification,
     'worksFor': {
       '@type': 'MedicalClinic',
-      'name': 'SmileCare Dental Clinic'
+      'name': "Dr Grover's Dental Care",
+      'address': {
+        '@type': 'PostalAddress',
+        'streetAddress': 'Basement Floor, Galaxy Hotel Building, B2, Aishbagh Chauraha',
+        'addressLocality': 'Naka Hindola, Lucknow',
+        'addressRegion': 'Uttar Pradesh',
+        'postalCode': '226004',
+        'addressCountry': 'IN'
+      }
     },
     'description': doc.bio,
     'memberOf': doc.credentials.map(cred => ({
       '@type': 'Organization',
-      'name': cred.split(' - ').slice(-1)[0]
+      'name': cred.split(' — ').slice(-1)[0]
     }))
   };
 };

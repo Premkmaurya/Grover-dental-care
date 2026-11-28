@@ -14,37 +14,37 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     question: 'Is dental treatment painful?',
-    answer: 'Not at all. We utilize modern local anesthetics, advanced computerized numbing technology, and soft-tissue sedation options to make all procedures, including extractions and root canals, completely comfortable and virtually pain-free.',
+    answer: 'Not at all. We utilize modern rotary endodontic equipment and effective local anesthesia to ensure all procedures, including single-sitting root canals and tooth extractions, are completely comfortable and virtually pain-free.',
     category: 'general'
   },
   {
-    question: 'Do you accept insurance?',
-    answer: 'Yes, we accept most major PPO dental insurance plans. Our front desk staff will handle all claims processing and help you maximize your dental benefits so you have minimal out-of-pocket costs.',
+    question: 'Do you accept dental insurance and digital payments?',
+    answer: 'Yes, we provide itemized receipts and paperwork for health and dental insurance claims, and we accept all major payment modes including UPI, QR codes, credit/debit cards, and cash.',
     category: 'insurance'
   },
   {
     question: 'How long does a procedure take?',
-    answer: 'It depends on the treatment. A dental hygiene cleaning takes about 45 to 60 minutes. Zoom teeth whitening takes 1 hour. Complex procedures like veneers or crowns are completed in 2-3 short appointments.',
+    answer: 'It depends on the treatment. Routine ultrasonic teeth cleaning takes about 30 to 45 minutes. Root canal treatment can often be completed in a single or multiple sittings, while dental crowns typically take 2 visits.',
     category: 'treatment'
   },
   {
-    question: 'What are your consultation charges?',
-    answer: 'Initial comprehensive exams, which include high-resolution dental photos and a consult with our dentists, cost $99. This fee is fully waived if you choose to proceed with any treatment plan or if covered by insurance.',
+    question: 'How do I schedule a consultation?',
+    answer: 'You can easily book online through our website appointment form or call our clinic desk directly at +91 99199 74709. Walk-ins are also welcome during clinic hours.',
     category: 'general'
   },
   {
-    question: 'Do you provide emergency care?',
-    answer: 'Yes, we offer emergency appointments on the same day for patients experiencing acute pain, swelling, tooth trauma, or broken dental restorations. Please call our emergency helpline directly.',
+    question: 'Do you provide emergency dental care?',
+    answer: 'Yes, we provide priority attention for patients experiencing acute tooth pain, trauma, swelling, or broken dental work. Please call our helpline at +91 99199 74709 directly.',
     category: 'general'
   },
   {
-    question: 'How does insurance verification work?',
-    answer: 'Before your first visit, you can submit your PPO details through our booking system. Our team contacts your provider to verify coverage levels, explaining co-pays and deductibles before any procedure starts.',
-    category: 'insurance'
+    question: 'What are your clinic timings?',
+    answer: 'Our clinic in Naka Hindola is open Monday through Friday from 10:00 AM to 2:00 PM and 5:00 PM to 9:00 PM, and Saturday and Sunday from 1:00 PM to 7:00 PM.',
+    category: 'general'
   },
   {
     question: 'What is the recovery time for a dental implant?',
-    answer: 'The surgical procedure takes 1-2 hours. Initial gums healing takes 5-7 days. However, the implant post takes 3 to 6 months to fuse with the jawbone (osseointegration) before mounting the final crown.',
+    answer: 'The implant placement is performed gently under local anesthesia. Initial gum healing occurs within 5-7 days, followed by integration with the jawbone before attaching the permanent zirconia or ceramic crown.',
     category: 'treatment'
   }
 ];
@@ -76,8 +76,8 @@ export const FAQ: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28">
       <SEO 
-        title="Patient FAQ & Insurance Guide | SmileCare"
-        description="Find answers to common dental questions, check accepted PPO insurance plans, and review consultation rates at SmileCare."
+        title="Patient FAQ & Care Guide | Dr Grover's Dental Care Lucknow"
+        description="Find answers to common dental questions about root canals, implants, cleaning, timings, and procedures at Dr Grover's Dental Care in Lucknow."
         schemas={[schema]}
       />
 
@@ -91,7 +91,7 @@ export const FAQ: React.FC = () => {
             Frequently Asked Questions
           </h1>
           <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
-            Have questions about root canals, whitening procedures, or PPO insurance claims? Review our patient answers below or search your query.
+            Have questions about root canals, dental implants, aligners, or clinic timings? Review our patient answers below or search your query.
           </p>
         </div>
 

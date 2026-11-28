@@ -89,7 +89,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #4FB3BF;
   border-radius: 9999px;
 }
 
@@ -99,7 +99,7 @@
 
 /* Firefox scrollbar */
 * {
-  scrollbar-color: #CBD5E1 transparent;
+  scrollbar-color: #4FB3BF transparent;
   scrollbar-width: thin;
 }
 

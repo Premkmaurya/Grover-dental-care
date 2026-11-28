@@ -65,10 +65,10 @@ export const ExitIntentPopup: React.FC = () => {
               Exclusive Patient Offer
             </span>
             <h3 className="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-white leading-snug mb-3">
-              Wait! Get a Free Whitening Assessment
+              Book Your Visit at Dr Grover's Dental Care
             </h3>
             <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6">
-              Before you leave, secure a **Free Smile Shade & Whitening Consultation** (valued at $150) when you book your cleaning or exam online today.
+              Before you leave, schedule your clinical consultation and checkup with our experienced dentists in Lucknow.
             </p>
 
             {/* Micro Rating */}
@@ -79,7 +79,7 @@ export const ExitIntentPopup: React.FC = () => {
                 ))}
               </div>
               <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                4.9/5 Rating (1,200+ Reviews)
+                4.9/5 Rating (103+ Google Reviews)
               </span>
             </div>
 

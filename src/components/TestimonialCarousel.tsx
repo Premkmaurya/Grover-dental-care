@@ -2,11 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 
-// Reusing our generated high-quality images for testimonial profiles
-import patient1 from '../assets/images/doctor_2.png'; // Smiling female
-import patient2 from '../assets/images/doctor_3.png'; // Friendly male/female
-import patient3 from '../assets/images/doctor_1.png'; // Smiling male
-
 interface Testimonial {
   id: number;
   name: string;
@@ -19,27 +14,35 @@ interface Testimonial {
 const testimonials: Testimonial[] = [
   {
     id: 1,
-    name: "Sarah Jenkins",
-    role: "Invisalign Patient",
-    image: patient1,
+    name: "divya karara",
+    role: "Verified Google Review",
+    image: "https://lh3.googleusercontent.com/a/ACg8ocL8tvuw6PMdnx1KQ0_cp_eXSIEINAtxTZJyq00fSng3-FDagw=s120-c-rp-mo-br100",
     rating: 5,
-    text: "The Invisalign treatment completely transformed my smile! The doctors were incredibly professional and walked me through every step. The clinic feels like a premium wellness spa rather than a dental office."
+    text: "An absolutely wonderful dental experience. From the warm and welcoming staff to the professional and gentle care, everything was handled with so much patience and attention. The entire process was smooth, comfortable, and reassuring. I truly appreciate the expertise and kindness shown throughout my visit. Definitely one of the best dental experiences I’ve had! Highly recommended."
   },
   {
     id: 2,
-    name: "Michael Chen",
-    role: "Dental Implant Patient",
-    image: patient2,
+    name: "ram mohan singh",
+    role: "Verified Google Review",
+    image: "https://lh3.googleusercontent.com/a-/ALV-UjWyAOR7f1LtUgIF7AlI6QYKBuH0WNNPc9v312Di4qgbBTqnnQdW3Q=s120-c-rp-mo-ba12-br100",
     rating: 5,
-    text: "I was extremely nervous about getting a dental implant, but the pain-free procedures here are the real deal. The digital scanning technology is state-of-the-art. Highly recommended!"
+    text: "I had a great experience at Dr. Grover’s Dental Clinic, Lucknow, during my tooth extraction. Dr. Shivanjali’s empathetic nature and caring approach made me feel comfortable throughout. The team is highly professional and focuses on understanding the root cause before recommending treatment. Truly excellent care and highly recommended!"
   },
   {
     id: 3,
-    name: "David Ross",
-    role: "Cosmetic Veneers Patient",
-    image: patient3,
+    name: "Jay Sons",
+    role: "Verified Google Review",
+    image: "https://lh3.googleusercontent.com/a/ACg8ocL8PRM2paPtfuR-dnUVRMKNl_aIc9UJYsVg-RlyY1ZvBsaCvLU=s120-c-rp-mo-br100",
     rating: 5,
-    text: "SmileCare gave me the confidence I needed. The teeth whitening and veneer procedures were flawless, and the staff treated me with exceptional care. A true luxury healthcare experience!"
+    text: "Sir dr. Rohit ji and dr. Shivanjali mam provide excellent traetment, and i feel much better."
+  },
+  {
+    id: 4,
+    name: "ritesh sawhney",
+    role: "Verified Google Review",
+    image: "https://lh3.googleusercontent.com/a-/ALV-UjW6QI_8SjfEFgpPTlIW5vww-0SZwfWE_--33z_Nkib2o1Expq0=s120-c-rp-mo-br100",
+    rating: 5,
+    text: "Best dental treatment,patient since 10 yrs"
   }
 ];
 

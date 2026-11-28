@@ -7,106 +7,144 @@ export interface ReviewItem {
   avatar: string;
 }
 
+export const googleBusinessProfile = {
+  rating: 4.9,
+  reviewsCount: '103+',
+  mapsUrl: 'https://maps.app.goo.gl/rYuJWrgQvEDWCTYP7',
+  placeId: 'ChIJVRC6y4H9mzkReMnpIkkgb2Y'
+};
+
 export const googleReviews: ReviewItem[] = [
   {
     id: 1,
-    author: 'Robert Sterling',
+    author: 'divya karara',
     rating: 5,
-    text: 'SmileCare represents the pinnacle of dental care. The interior feels like a luxury hotel lounge. Dr. Adams performed a bone graft and implant, and it was entirely pain-free. Outstanding service!',
-    date: '3 weeks ago',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150'
+    text: 'An absolutely wonderful dental experience. From the warm and welcoming staff to the professional and gentle care, everything was handled with so much patience and attention. The entire process was smooth, comfortable, and reassuring. I truly appreciate the expertise and kindness shown throughout my visit. Definitely one of the best dental experiences I’ve had! Highly recommended.',
+    date: 'September 2026',
+    avatar: 'https://lh3.googleusercontent.com/a/ACg8ocL8tvuw6PMdnx1KQ0_cp_eXSIEINAtxTZJyq00fSng3-FDagw=s120-c-rp-mo-br100'
   },
   {
     id: 2,
-    author: 'Clarissa Montgomery',
+    author: 'ram mohan singh',
     rating: 5,
-    text: 'I completed my Invisalign treatment with Dr. Chen. She used 3D models to show me my progress, and I am absolutely thrilled with my new smile. Flawless clinic hygiene and technology.',
-    date: '1 month ago',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150'
+    text: 'I had a great experience at Dr. Grover’s Dental Clinic, Lucknow, during my tooth extraction. Dr. Shivanjali’s empathetic nature and caring approach made me feel comfortable throughout. The team is highly professional and focuses on understanding the root cause before recommending treatment. Truly excellent care and highly recommended!',
+    date: 'September 2026',
+    avatar: 'https://lh3.googleusercontent.com/a-/ALV-UjWyAOR7f1LtUgIF7AlI6QYKBuH0WNNPc9v312Di4qgbBTqnnQdW3Q=s120-c-rp-mo-ba12-br100'
   },
   {
     id: 3,
-    author: 'Jonathan Reynolds',
+    author: 'Jay Sons',
     rating: 5,
-    text: 'Had an emergency root canal on a Saturday. They took me in within an hour. The staff is polite, professional, and explain everything. SmileCare is easily the best private clinic in town.',
-    date: '2 months ago',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150'
+    text: 'Sir dr. Rohit ji and dr. Shivanjali mam provide excellent traetment, and i feel much better.',
+    date: 'September 2026',
+    avatar: 'https://lh3.googleusercontent.com/a/ACg8ocL8PRM2paPtfuR-dnUVRMKNl_aIc9UJYsVg-RlyY1ZvBsaCvLU=s120-c-rp-mo-br100'
+  },
+  {
+    id: 4,
+    author: 'ritesh sawhney',
+    rating: 5,
+    text: 'Best dental treatment,patient since 10 yrs',
+    date: 'September 2026',
+    avatar: 'https://lh3.googleusercontent.com/a-/ALV-UjW6QI_8SjfEFgpPTlIW5vww-0SZwfWE_--33z_Nkib2o1Expq0=s120-c-rp-mo-br100'
+  },
+  {
+    id: 5,
+    author: 'Muskan Rathour',
+    rating: 5,
+    text: 'Good and veri  dental clinic and dr. So veri nice',
+    date: 'September 2026',
+    avatar: 'https://lh3.googleusercontent.com/a/ACg8ocKP2QAcOx0GemN08E6VDosWUyL4_lRpUM5o83GyM9xpzyqjNA=s120-c-rp-mo-br100'
+  },
+  {
+    id: 6,
+    author: 'BP Singh',
+    rating: 5,
+    text: 'Excellent treatment',
+    date: 'September 2026',
+    avatar: 'https://lh3.googleusercontent.com/a/ACg8ocLmICC_E8dYTBEYfAoftzhzJv9AG7tdzbU8YqvvS-r_glGZEA=s120-c-rp-mo-br100'
   }
 ];
 
 export const insurancePartners = [
-  { name: 'Delta Dental', type: 'PPO Accept' },
-  { name: 'MetLife Dental', type: 'PPO Accept' },
-  { name: 'Cigna Dental', type: 'PPO Accept' },
-  { name: 'Aetna Dental', type: 'PPO Accept' },
-  { name: 'Guardian Dental', type: 'PPO Accept' },
-  { name: 'UnitedHealthcare', type: 'PPO Accept' }
+  { name: 'CGHS / Cashless', type: 'Assistance' },
+  { name: 'Major TPA & Insurances', type: 'Supported' },
+  { name: 'UPI & QR Payment', type: 'Instant' },
+  { name: 'Debit & Credit Cards', type: 'Accepted' },
+  { name: 'Net Banking', type: 'Available' },
+  { name: 'Flexible Payment Plans', type: 'Available' }
 ];
 
 export const serviceAreas = [
-  'Manhattan Medical District',
-  'Midtown Manhattan',
-  'Upper East Side',
-  'Brooklyn Heights',
-  'Astoria Queens',
-  'Jersey City Downtown'
+  'Naka Hindola, Lucknow',
+  'Aishbagh, Lucknow',
+  'Charbagh, Lucknow',
+  'Aminabad, Lucknow',
+  'Nirala Nagar, Lucknow',
+  'Alambagh, Lucknow',
+  'Hazratganj, Lucknow'
 ];
 
 export const nearbyLocations = [
-  'Central Park Medical Center (0.8 miles)',
-  'Metro Heights Subway Hub (0.3 miles)',
-  'St. Lukes Hospital Plaza (1.2 miles)',
-  'Union Medical Tower (0.5 miles)'
+  'Galaxy Hotel Building, B2, Aishbagh Chauraha',
+  'Charbagh Railway Station (1.2 km)',
+  'Aishbagh Railway Station (1.0 km)',
+  'Naka Hindola Central Market (0.3 km)'
 ];
 
 export const businessHours = {
-  weekday: '8:00 AM - 7:00 PM',
-  saturday: '9:00 AM - 4:00 PM',
-  sunday: 'Closed',
-  emergency: '24/7 Helpline Available'
+  weekday: '10:00 AM - 2:00 PM, 5:00 PM - 9:00 PM',
+  saturday: '1:00 PM - 7:00 PM',
+  sunday: '1:00 PM - 7:00 PM',
+  emergency: 'Call +91 99199 74709'
 };
 
 export const emergencyContact = {
-  phone: '(555) 999-EMER',
-  text: 'Text "EMERGENCY" to (555) 999-3637',
-  guidelines: 'For dislodged teeth, acute swelling, or bleeding, contact our emergency response team immediately for priority same-day surgery slots.'
+  phone: '+91 99199 74709',
+  text: 'WhatsApp: +91 99199 74709',
+  guidelines: 'For severe tooth pain, emergency extractions, swelling, or trauma, contact our emergency helpline directly for priority assistance.'
 };
 
 export const getDentistSchema = () => {
   return {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
-    'name': 'SmileCare Premium Dental Clinic',
-    'image': 'https://smilecare-dental.com/src/assets/images/hero_fallback.png',
-    '@id': 'https://smilecare-dental.com/#dentist',
-    'url': 'https://smilecare-dental.com',
-    'telephone': '(555) 123-4567',
-    'priceRange': '$$$',
+    'name': "Dr Grover's Dental Care",
+    'image': 'https://dr-grovers-dental.grexa.site/',
+    '@id': 'https://dr-grovers-dental.grexa.site/#dentist',
+    'url': 'https://dr-grovers-dental.grexa.site',
+    'telephone': '+91 9919974709',
+    'priceRange': '₹₹',
     'address': {
       '@type': 'PostalAddress',
-      'streetAddress': '123 Dental Suite, Medical District',
-      'addressLocality': 'New York',
-      'addressRegion': 'NY',
-      'postalCode': '10001',
-      'addressCountry': 'US'
+      'streetAddress': 'Basement Floor, Galaxy Hotel Building, B2, Aishbagh Chauraha',
+      'addressLocality': 'Naka Hindola, Lucknow',
+      'addressRegion': 'Uttar Pradesh',
+      'postalCode': '226004',
+      'addressCountry': 'IN'
     },
     'geo': {
       '@type': 'GeoCoordinates',
-      'latitude': 40.7484,
-      'longitude': -73.9857
+      'latitude': 26.8373522,
+      'longitude': 80.9202675
     },
     'openingHoursSpecification': [
       {
         '@type': 'OpeningHoursSpecification',
         'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        'opens': '08:00',
-        'closes': '19:00'
+        'opens': '10:00',
+        'closes': '14:00'
       },
       {
         '@type': 'OpeningHoursSpecification',
-        'dayOfWeek': 'Saturday',
-        'opens': '09:00',
-        'closes': '16:00'
+        'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        'opens': '17:00',
+        'closes': '21:00'
+      },
+      {
+        '@type': 'OpeningHoursSpecification',
+        'dayOfWeek': ['Saturday', 'Sunday'],
+        'opens': '13:00',
+        'closes': '19:00'
       }
     ],
     'areaServed': serviceAreas.map(area => ({
@@ -124,7 +162,7 @@ export const getBreadcrumbSchema = (crumbs: { name: string; url: string }[]) => 
       '@type': 'ListItem',
       'position': index + 1,
       'name': crumb.name,
-      'item': `https://smilecare-dental.com${crumb.url}`
+      'item': `https://dr-grovers-dental.grexa.site${crumb.url}`
     }))
   };
 };

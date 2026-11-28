@@ -19,7 +19,7 @@ export const SharedCTA: React.FC = () => {
           Ready for a Healthy, Confident Smile?
         </h2>
         <p className="text-lg text-slate-200 max-w-2xl mx-auto">
-          Schedule your comprehensive digital exam today. Our board-certified specialists utilize advanced digital CT scans and painless methods for exceptional outcomes.
+          Schedule your dental consultation today. Our dentists utilize modern rotary endodontics and painless techniques for comfortable, natural results.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
@@ -30,15 +30,15 @@ export const SharedCTA: React.FC = () => {
             <Calendar className="w-5 h-5 text-[#0F4C81]" /> Book Online Appointment
           </button>
           <a
-            href="tel:+15551234567"
+            href="tel:+919919974709"
             className="px-8 py-4 rounded-full bg-transparent hover:bg-white/10 text-white font-bold border border-white/40 transition-all flex items-center justify-center gap-2 transform active:scale-95"
           >
-            <Phone className="w-5 h-5 text-white" /> Call (555) 123-4567
+            <Phone className="w-5 h-5 text-white" /> Call +91 99199 74709
           </a>
         </div>
         
         <p className="text-xs text-slate-300">
-          Accepting major PPO insurance plans. Emergency same-day consults available.
+          Walk-ins & appointment slots available in Naka Hindola, Lucknow.
         </p>
       </div>
     </section>

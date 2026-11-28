@@ -3,12 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, X, Image as ImageIcon } from 'lucide-react';
 import SEO from '../components/SEO';
 
-import gallery1 from '../assets/images/gallery_1.png'; // treatment room
-import gallery2 from '../assets/images/gallery_2.png'; // 3d scanner
-import heroBg from '../assets/images/hero_fallback.png'; // reception
-import doctor1 from '../assets/images/doctor_1.png'; // doctor 1
-import doctor2 from '../assets/images/doctor_2.png'; // doctor 2
-import doctor3 from '../assets/images/doctor_3.png'; // doctor 3
+import clinic1 from '../assets/images/clinic_1.jpg';
+import clinic2 from '../assets/images/clinic_2.jpg';
+import clinic3 from '../assets/images/clinic_3.jpg';
+import clinic4 from '../assets/images/clinic_4.jpg';
+import doctor1 from '../assets/images/doctor_1.png';
+import doctor2 from '../assets/images/doctor_2.png';
 
 interface GalleryItem {
   id: number;
@@ -19,12 +19,12 @@ interface GalleryItem {
 }
 
 const galleryItems: GalleryItem[] = [
-  { id: 1, src: heroBg, category: 'clinic', title: 'Luxury Reception & Lounge', desc: 'Elegant and relaxing waiting area designed for comfort.' },
-  { id: 2, src: gallery1, category: 'clinic', title: 'High-Tech Treatment Room', desc: 'Equipped with the latest patient comfort features and tools.' },
-  { id: 3, src: gallery2, category: 'tech', title: 'Digital 3D Diagnostics', desc: 'Advanced CT scans for highly precise treatment mapping.' },
-  { id: 4, src: doctor1, category: 'team', title: 'Dr. Alexander Adams', desc: 'Lead Implantologist examining patient designs.' },
-  { id: 5, src: doctor2, category: 'team', title: 'Dr. Sarah Chen', desc: 'Providing expert orthodontic alignment reviews.' },
-  { id: 6, src: doctor3, category: 'team', title: 'Dr. Marcus Miller', desc: 'Crafting beautiful cosmetic tooth bonding.' },
+  { id: 1, src: clinic1, category: 'clinic', title: "Dr Grover's Clinic Operatory", desc: 'Modern dental operatory equipped with advanced rotary endodontic tools.' },
+  { id: 2, src: clinic2, category: 'tech', title: 'Advanced Treatment Chair', desc: 'Ergonomic patient dental chair with precision lighting and sterile setup.' },
+  { id: 3, src: clinic3, category: 'clinic', title: 'Clinical Care Facility', desc: 'Comfortable, hygienic clinical environment in Naka Hindola, Lucknow.' },
+  { id: 4, src: clinic4, category: 'tech', title: 'Diagnostic & Operatory Setup', desc: 'Modern tools for pain-free root canals and restorative procedures.' },
+  { id: 5, src: doctor1, category: 'team', title: 'Dr. Rohit Grover', desc: 'Senior Dental Surgeon with over 20 years of clinical practice.' },
+  { id: 6, src: doctor2, category: 'team', title: 'Dr. Shivanjali', desc: 'Consultant Dental Surgeon providing gentle, empathetic patient care.' },
 ];
 
 export const Gallery: React.FC = () => {
@@ -38,8 +38,8 @@ export const Gallery: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28 pb-20">
       <SEO 
-        title="Virtual Clinic Tour & Smile Gallery | SmileCare"
-        description="Explore our modern dental operatories, high-end diagnostics suite, and professional patient care zones at SmileCare."
+        title="Virtual Clinic Tour & Gallery | Dr Grover's Dental Care"
+        description="Explore the treatment operatories, modern equipment, and clean clinical facilities at Dr Grover's Dental Care in Lucknow."
       />
 
       <div className="max-w-7xl mx-auto px-8">
@@ -50,10 +50,10 @@ export const Gallery: React.FC = () => {
             <ImageIcon className="w-4 h-4" /> Clinic Showcase
           </span>
           <h1 className="text-4xl md:text-5xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-            SmileCare Gallery
+            Dr Grover's Dental Care Gallery
           </h1>
           <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
-            Take a virtual tour inside our premium practice. Explore our comfortable amenities, high-tech diagnostic suites, and meet our dedicated clinic team.
+            Take a virtual look inside our Lucknow clinic. Explore our modern operatories, hygienic sterilization protocols, and dedicated dental team.
           </p>
         </div>
 
@@ -62,8 +62,8 @@ export const Gallery: React.FC = () => {
           {[
             { label: 'All Photos', value: 'all' },
             { label: 'Clinic Tour', value: 'clinic' },
-            { label: 'Advanced Tech', value: 'tech' },
-            { label: 'Medical Team', value: 'team' },
+            { label: 'Modern Equipment', value: 'tech' },
+            { label: 'Dental Team', value: 'team' },
           ].map((tab, idx) => (
             <button
               key={idx}
@@ -103,14 +103,21 @@ export const Gallery: React.FC = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                  <div className="w-10 h-10 rounded-full bg-[#4FB3BF] flex items-center justify-center mb-3 text-white self-end shadow-lg shadow-black/10">
-                    <Eye className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-white font-bold text-lg">{item.title}</h4>
-                  <p className="text-slate-300 text-xs mt-1 line-clamp-2">{item.desc}</p>
+
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                  <span className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white mb-2 self-end">
+                    <Eye className="w-4 h-4" />
+                  </span>
+                  <span className="text-[10px] font-bold text-[#4FB3BF] uppercase tracking-wider">
+                    {item.category}
+                  </span>
+                  <h4 className="text-white font-bold text-base mt-0.5">
+                    {item.title}
+                  </h4>
+                  <p className="text-slate-300 text-xs mt-1 line-clamp-2">
+                    {item.desc}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -124,37 +131,52 @@ export const Gallery: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 backdrop-blur-md"
+              className="fixed inset-0 z-[120] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 md:p-10"
               onClick={() => setSelectedImg(null)}
             >
-              <button 
-                className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-                onClick={() => setSelectedImg(null)}
+              <div 
+                className="relative max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl"
+                onClick={e => e.stopPropagation()}
               >
-                <X className="w-6 h-6" />
-              </button>
+                {/* Close Button */}
+                <button
+                  onClick={() => setSelectedImg(null)}
+                  className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-slate-800/80 hover:bg-slate-700 text-white flex items-center justify-center transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
 
-              <motion.div
-                initial={{ scale: 0.95, y: 20 }}
-                animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.95, y: 20 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className="max-w-4xl w-full bg-slate-900/40 rounded-3xl overflow-hidden shadow-2xl flex flex-col items-center"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <img 
-                  src={selectedImg.src} 
-                  alt={selectedImg.title} 
-                  className="max-h-[70vh] object-contain w-full"
-                />
-                <div className="w-full p-6 bg-[#202A36] text-white text-left border-t border-white/5">
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4FB3BF]">
-                    {selectedImg.category === 'clinic' ? 'Clinic Interior' : selectedImg.category === 'tech' ? 'Advanced Technology' : 'Specialist Dentist'}
-                  </span>
-                  <h3 className="text-xl font-bold mt-1">{selectedImg.title}</h3>
-                  <p className="text-slate-300 text-sm mt-1 leading-relaxed">{selectedImg.desc}</p>
+                {/* Large Preview */}
+                <div className="aspect-[16/10] bg-black">
+                  <img 
+                    src={selectedImg.src} 
+                    alt={selectedImg.title} 
+                    className="w-full h-full object-contain"
+                  />
                 </div>
-              </motion.div>
+
+                {/* Details Footer */}
+                <div className="p-6 md:p-8 bg-slate-900 flex justify-between items-center border-t border-slate-800">
+                  <div>
+                    <span className="text-[10px] font-bold text-[#4FB3BF] uppercase tracking-wider">
+                      {selectedImg.category}
+                    </span>
+                    <h3 className="text-xl font-bold text-white mt-1">
+                      {selectedImg.title}
+                    </h3>
+                    <p className="text-slate-400 text-xs mt-1 max-w-xl">
+                      {selectedImg.desc}
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => setSelectedImg(null)}
+                    className="px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

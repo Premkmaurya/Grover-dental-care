@@ -49,9 +49,9 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onFinished }) => {
       <div className="w-full bg-slate-900 border border-slate-800/80 rounded-xl py-3 px-6 flex justify-between items-center text-slate-100 font-mono text-[9px] sm:text-[11px] tracking-[0.2em]">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#4FB3BF] animate-pulse" />
-          <span>SMILECARE // CLINIC</span>
+          <span>DR GROVER'S // DENTAL CARE</span>
         </div>
-        <div className="text-[#4FB3BF]">PREMIUM DENTAL PRACTICE</div>
+        <div className="text-[#4FB3BF]">LUCKNOW // EST. 20+ YEARS</div>
       </div>
 
       {/* Center content spacer */}

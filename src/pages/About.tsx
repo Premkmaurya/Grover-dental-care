@@ -5,21 +5,21 @@ import ScrollReveal from '../components/ScrollReveal';
 import SharedCTA from '../components/SharedCTA';
 import { serviceAreas, nearbyLocations } from '../data/localSeoData';
 
-import clinicImg from '../assets/images/hero_fallback.png';
+import clinicImg from '../assets/images/clinic_1.jpg';
 
 export const About: React.FC = () => {
   const values = [
-    { title: 'Clinical Excellence', desc: 'Our lead specialists hold fellowships from leading national dentistry boards.', icon: Award },
-    { title: 'Absolute Safety', desc: 'We utilize surgical sterilization processes that exceed CDC and OSHA guidelines.', icon: ShieldCheck },
-    { title: 'Empathetic Service', desc: 'Painless procedures and comfortable setups ensure stress-free visits.', icon: Heart },
-    { title: 'Modern Diagnostics', desc: 'Surgical plans are guided by ultra-low radiation 3D scanning and computer projections.', icon: Users }
+    { title: 'Clinical Experience', desc: 'Over 20+ years of dedicated clinical practice serving patients and families in Lucknow.', icon: Award },
+    { title: 'Hygienic Protocols', desc: 'Strict sterilization and disinfection standards maintained across all treatment operatories.', icon: ShieldCheck },
+    { title: 'Empathetic Patient Care', desc: 'Gentle, reassuring, and pain-free treatments focused on understanding the root cause.', icon: Heart },
+    { title: 'Modern Materials & Tools', desc: 'Modern rotary endodontics, durable zirconia crowns, and biocompatible implant systems.', icon: Users }
   ];
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28">
       <SEO 
-        title="About Our Premium Private Practice | SmileCare"
-        description="Learn about SmileCare's clinical standards, board-certified specialists, clean sterilization rooms, and local service coverage."
+        title="About Our Clinic | Dr Grover's Dental Care Lucknow"
+        description="Learn about Dr Grover's Dental Care in Naka Hindola, Lucknow. Over 20 years of clinical experience in painless root canal treatments, dental implants, and family care."
       />
 
       <div className="max-w-7xl mx-auto px-8 py-12">
@@ -27,23 +27,26 @@ export const About: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center mb-20">
           <div className="lg:col-span-7 space-y-6">
             <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#E8F4FF] dark:bg-[#0F4C81]/30 text-sm font-semibold text-[#0F4C81] dark:text-[#4FB3BF]">
-              <Award className="w-4 h-4" /> About SmileCare
+              <Award className="w-4 h-4" /> About Dr Grover's Dental Care
             </span>
             <h1 className="text-4xl md:text-5xl font-extrabold text-slate-800 dark:text-white tracking-tight leading-tight">
-              A Premium Standard of Private Dentistry
+              Over 20 Years of Trusted Dental Care in Lucknow
             </h1>
             <p className="text-lg text-[#0F4C81] dark:text-[#4FB3BF] font-semibold">
-              Designed for comfort, absolute precision, and lifelong oral health.
+              Dedicated to patient comfort, gentle procedures, and long-lasting oral health.
             </p>
             <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-              Founded in 2011, SmileCare was established to redefine patient dentistry. We believe that clinical treatment should not feel stressful. By combining a spa-like comfort atmosphere with state-of-the-art 3D CT diagnostic equipment and board-certified dental specialists, we guarantee a premium healthcare experience.
+              Located on the Basement Floor of the Galaxy Hotel Building at Aishbagh Chauraha, Naka Hindola, Lucknow, Dr Grover's Dental Care has served patients and families for more than two decades. We believe dental care should be gentle, transparent, and stress-free. Our doctors focus on understanding the root cause of every dental problem before recommending conservative and durable treatment options.
+            </p>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+              From single and multi-sitting rotary root canals and biocompatible dental implants to teeth cleaning, aesthetic crowns, and orthodontic aligners, we combine modern dental equipment with hygienic protocols to deliver natural-looking and dependable results.
             </p>
           </div>
 
           <div className="lg:col-span-5 rounded-[32px] overflow-hidden aspect-[4/3] shadow-xl border border-slate-200/50 dark:border-slate-800">
             <img 
               src={clinicImg} 
-              alt="SmileCare Reception Lounge" 
+              alt="Dr Grover's Dental Care Treatment Operatory" 
               className="w-full h-full object-cover"
               loading="lazy"
             />
@@ -53,9 +56,9 @@ export const About: React.FC = () => {
         {/* Clinic Values */}
         <div className="mb-24">
           <div className="text-center max-w-lg mx-auto mb-16">
-            <h2 className="text-3xl font-extrabold text-slate-800 dark:text-white">Our Clinical Values</h2>
+            <h2 className="text-3xl font-extrabold text-slate-800 dark:text-white">Our Practice Principles</h2>
             <p className="text-slate-400 dark:text-slate-500 text-xs font-semibold mt-1">
-              Guidelines that define our daily patient care.
+              Guidelines that define our daily patient care and clinical standards.
             </p>
           </div>
 
@@ -83,10 +86,10 @@ export const About: React.FC = () => {
             
             <div className="space-y-4">
               <h3 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                <Compass className="w-5 h-5 text-[#4FB3BF]" /> Service Locations
+                <Compass className="w-5 h-5 text-[#4FB3BF]" /> Service Localities in Lucknow
               </h3>
               <p className="text-slate-550 dark:text-slate-400 text-xs leading-relaxed">
-                We accept and offer premium transport coordination options for patients visiting from:
+                Conveniently accessible for patients visiting from neighborhoods across Lucknow:
               </p>
               <ul className="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
                 {serviceAreas.map((area, i) => (
@@ -100,10 +103,10 @@ export const About: React.FC = () => {
 
             <div className="space-y-4">
               <h3 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-[#4FB3BF]" /> Landmark Centers
+                <MapPin className="w-5 h-5 text-[#4FB3BF]" /> Prominent Landmarks
               </h3>
               <p className="text-slate-550 dark:text-slate-400 text-xs leading-relaxed">
-                Our suite is situated adjacent to major medical districts and transit centers:
+                Our clinic is centrally situated near prominent transit and city hubs:
               </p>
               <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
                 {nearbyLocations.map((landmark, i) => (

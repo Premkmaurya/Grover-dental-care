@@ -18,7 +18,7 @@ import { getDentistSchema } from '../data/localSeoData';
 import heroFallback from '../assets/images/hero_fallback.png';
 import beforeTeeth from '../assets/images/before_teeth.png';
 import afterTeeth from '../assets/images/after_teeth.png';
-import gallery1 from '../assets/images/gallery_1.png';
+import clinicOperatory from '../assets/images/clinic_1.jpg';
 
 export const Home: React.FC = () => {
   const { openBooking } = useBooking();
@@ -28,25 +28,25 @@ export const Home: React.FC = () => {
     setTriggerCounts(true);
   }, []);
 
-  const countPatients = useCountUp(10000, 2000, triggerCounts);
-  const countExperience = useCountUp(15, 1500, triggerCounts);
+  const countPatients = useCountUp(3000, 2000, triggerCounts);
+  const countExperience = useCountUp(20, 1500, triggerCounts);
 
   const featuredServices = [
-    { id: 'teeth-whitening', title: 'Teeth Whitening', desc: 'In-office professional Zoom bleaching for up to 8 shades brighter teeth.', icon: Sparkles },
-    { id: 'dental-implants', title: 'Dental Implants', desc: 'Bio-compatible titanium anchors replacing missing teeth permanently.', icon: Shield },
-    { id: 'invisalign', title: 'Invisalign aligners', desc: 'Clear, custom removable aligners to align teeth completely invisibly.', icon: CheckSquare }
+    { id: 'root-canal', title: 'Root Canal Treatment', desc: 'Single and multiple-sitting painless root canals using modern rotary technology.', icon: Shield },
+    { id: 'dental-implants', title: 'Dental Implants', desc: 'Permanent titanium anchors replacing missing teeth with durable zirconia crowns.', icon: Sparkles },
+    { id: 'invisalign', title: 'Orthodontics & Aligners', desc: 'Clear aligner consultations, ceramic, and metal braces for straight, healthy teeth.', icon: CheckSquare }
   ];
 
   const clinicHighlights = [
-    { title: 'Pain-Free Technology', desc: 'Advanced sedation and local computerized numbing minimize discomfort.', icon: ShieldCheck },
-    { title: 'Experienced Specialists', desc: 'Consultations are handled directly by board-certified dental surgeons.', icon: Award },
-    { title: 'DigitalCT Scanning', desc: 'Ultra-low radiation 3D scanning ensures surgical precision.', icon: Microscope }
+    { title: 'Pain-Free Rotary Technology', desc: 'Modern rotary endodontics and computerized numbing make treatments comfortable.', icon: ShieldCheck },
+    { title: 'Over 20+ Years Experience', desc: 'Senior dentists committed to gentle patient care and addressing root causes.', icon: Award },
+    { title: 'Modern Ceramic & Zirconia', desc: 'Durable, natural-looking materials for crowns, bridges, and restorations.', icon: Microscope }
   ];
 
   const faqs = [
-    { question: 'Is dental treatment painful?', answer: 'Not at all. We utilize modern local anesthetics, advanced computerized numbing, and sedation options to make all procedures completely comfortable.' },
-    { question: 'Do you accept insurance?', answer: 'Yes, we accept major PPO dental insurance policies. Our billing team files claims directly so you pay less.' },
-    { question: 'How long does a procedure take?', answer: 'Teeth cleaning takes 45-60 mins, whitening takes 1 hour, and cosmetic bonding is completed in a single short visit.' }
+    { question: 'Is dental treatment painful?', answer: 'Not at all. We utilize modern rotary endodontic equipment and effective local anesthesia to ensure root canal treatments, extractions, and restorative procedures are comfortable and pain-free.' },
+    { question: 'Do you offer dental implants in Lucknow?', answer: 'Yes, we provide permanent tooth replacements with high-grade biocompatible titanium implants, restoring complete chewing ability and natural smile aesthetics.' },
+    { question: 'How do I book an appointment?', answer: 'You can easily book online using our appointment scheduler or call our clinic desk directly at +91 99199 74709.' }
   ];
 
   const dentistSchema = getDentistSchema();
@@ -54,8 +54,8 @@ export const Home: React.FC = () => {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen transition-colors duration-300">
       <SEO 
-        title="SmileCare | Premium Private Dental Practice & Cosmetic Surgery"
-        description="Experience advanced, pain-free dental care at SmileCare. We specialize in dental implants, Invisalign, veneers, whitening, and root canals."
+        title="Dr Grover's Dental Care | Best Dental Clinic in Naka Hindola, Lucknow"
+        description="Dr Grover's Dental Care in Naka Hindola, Lucknow is a trusted dental clinic for painless root canal treatment, dental implants, crowns, and family dental care. Over 20 years experience."
         ogImage={heroFallback}
         schemas={[dentistSchema]}
       />
@@ -83,7 +83,7 @@ export const Home: React.FC = () => {
         <div className="relative z-10 max-w-7xl mx-auto px-8 py-20 flex flex-col items-center text-center">
           <ScrollReveal direction="up" delay={0.1}>
             <span className="inline-block text-xs font-bold tracking-widest text-[#4FB3BF] uppercase mb-4">
-              PREMIUM DENTAL CARE
+              PAIN-FREE DENTAL CARE // 20+ YEARS
             </span>
           </ScrollReveal>
 
@@ -100,7 +100,7 @@ export const Home: React.FC = () => {
 
           <ScrollReveal direction="up" delay={0.4}>
             <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mb-8 leading-relaxed">
-              Advanced dental care designed for comfort, confidence, and lifelong oral health. Experience dentistry redefined with luxury and technology.
+              Dr Grover's Dental Care in Naka Hindola, Lucknow is a trusted clinic for painless root canal treatments, dental implants, zirconia crowns, and gentle family dental care.
             </p>
           </ScrollReveal>
 
@@ -128,8 +128,8 @@ export const Home: React.FC = () => {
               {[
                 { value: `${countPatients.toLocaleString()}+`, label: 'Happy Patients' },
                 { value: `${countExperience}+`, label: 'Years Experience' },
-                { value: 'Modern', label: 'Technology' },
-                { value: 'Certified', label: 'Specialists' },
+                { value: 'Modern', label: 'Rotary Tech' },
+                { value: '4.9 ★', label: 'Google Rating' },
               ].map((card, idx) => (
                 <div 
                   key={idx} 
@@ -152,10 +152,10 @@ export const Home: React.FC = () => {
             <ScrollReveal direction="up">
               <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">Featured Treatments</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight mt-2 mb-4">
-                Smile Transformations
+                Specialized Dental Care
               </h2>
               <p className="text-slate-500 dark:text-slate-400 text-sm">
-                Advanced clinical diagnostics and treatment options crafted for aesthetic symmetry and long-term chewing function.
+                Advanced clinical diagnostics and treatment options crafted for aesthetic symmetry and long-term oral health.
               </p>
             </ScrollReveal>
           </div>
@@ -209,12 +209,12 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">Excellence Redefined</span>
+              <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">Excellence in Dentistry</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white leading-tight">
-                Why SmileCare Represents Premium Care
+                Why Dr Grover's Dental Care is Trusted Across Lucknow
               </h2>
               <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                We design dental consultations to feel relaxing. Our custom suites combine board-certified specialists, digital microscopes, and painless sedation layouts.
+                We believe dental visits should be gentle, transparent, and completely pain-free. Our practice combines 20+ years of clinical experience, rotary endodontics, and hygienic sterilization protocols.
               </p>
               
               <div className="space-y-4">
@@ -237,8 +237,8 @@ export const Home: React.FC = () => {
 
             <div className="lg:col-span-6 rounded-3xl overflow-hidden aspect-[4/3] shadow-xl border border-slate-200/50 dark:border-slate-800">
               <img 
-                src={gallery1} 
-                alt="Clinic Treatment Operatory" 
+                src={clinicOperatory} 
+                alt="Dr Grover's Dental Care Operatory" 
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
@@ -267,8 +267,8 @@ export const Home: React.FC = () => {
             <BeforeAfterSlider 
               beforeImage={beforeTeeth} 
               afterImage={afterTeeth} 
-              beforeLabel="Before Veneers" 
-              afterLabel="After Invisalign & Whitening"
+              beforeLabel="Before Treatment" 
+              afterLabel="After Restoration & Care"
             />
           </ScrollReveal>
         </div>
@@ -280,9 +280,21 @@ export const Home: React.FC = () => {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <ScrollReveal direction="up">
               <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">Patient Reviews</span>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-white dark:text-white tracking-tight mt-2">
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight mt-2">
                 What Our Patients Say
               </h2>
+              <div className="mt-3">
+                <a 
+                  href="https://maps.app.goo.gl/rYuJWrgQvEDWCTYP7" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF]"
+                >
+                  <span className="text-amber-500 font-extrabold">4.9 ★</span>
+                  <span>103+ Verified Google Reviews</span>
+                  <span className="text-slate-400">→</span>
+                </a>
+              </div>
             </ScrollReveal>
           </div>
 
@@ -299,7 +311,7 @@ export const Home: React.FC = () => {
             <ScrollReveal direction="up">
               <span className="text-xs font-bold text-[#4FB3BF] uppercase tracking-widest">FAQ</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white mt-2 mb-4">
-                Common Questions answered
+                Common Questions Answered
               </h2>
             </ScrollReveal>
           </div>

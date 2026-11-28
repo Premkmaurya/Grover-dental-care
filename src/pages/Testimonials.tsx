@@ -10,8 +10,8 @@ export const Testimonials: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28">
       <SEO 
-        title="Patient Reviews & Testimonials | SmileCare"
-        description="Read real-world testimonials from patients who underwent Invisalign treatments, dental implants, veneers, and emergency dental surgery."
+        title="Patient Reviews & Testimonials | Dr Grover's Dental Care Lucknow"
+        description="Read real patient reviews and testimonials for Dr Grover's Dental Care in Naka Hindola, Lucknow. 4.9-star rated clinic."
       />
 
       <div className="max-w-7xl mx-auto px-8 py-12">
@@ -24,7 +24,7 @@ export const Testimonials: React.FC = () => {
             Stories of Smile Transformations
           </h1>
           <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
-            Discover how our digital diagnostic technology and board-certified specialists have restored comfort, chewing capacity, and self-confidence.
+            Read genuine feedback from patients treated at Dr Grover's Dental Care in Lucknow for root canals, extractions, dental implants, and routine dental care.
           </p>
         </div>
 
@@ -47,6 +47,18 @@ export const Testimonials: React.FC = () => {
             <p className="text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">
               Verified 5-Star Ratings
             </p>
+            <div className="mt-4">
+              <a 
+                href="https://maps.app.goo.gl/rYuJWrgQvEDWCTYP7" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all text-xs font-bold text-[#0F4C81] dark:text-[#4FB3BF] group"
+              >
+                <span className="text-amber-500 font-extrabold">4.9 ★</span>
+                <span>Based on 103+ Google Reviews</span>
+                <span className="text-slate-400 group-hover:translate-x-0.5 transition-transform">→</span>
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -69,12 +81,6 @@ export const Testimonials: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/40">
-                    <img 
-                      src={rev.avatar} 
-                      alt={rev.author} 
-                      className="w-10 h-10 rounded-full object-cover"
-                      loading="lazy"
-                    />
                     <div>
                       <h4 className="text-sm font-bold text-slate-800 dark:text-white">{rev.author}</h4>
                       <p className="text-[10px] text-slate-400 font-semibold">{rev.date} &bull; Verified Google Patient</p>

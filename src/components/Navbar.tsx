@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Heart } from 'lucide-react';
+import clinicLogo from '../assets/logo.png';
 import { useBooking } from '../context/BookingContext';
 import { useTheme } from '../context/ThemeContext';
 import StaggeredMenu from './StaggeredMenu';
@@ -61,37 +61,37 @@ export const Navbar: React.FC = () => {
       <nav 
         className={`hidden xl:block fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled 
-            ? 'glass-navbar py-4 shadow-sm border-b border-slate-200/20 dark:border-slate-800/30' 
-            : 'bg-transparent py-6'
+            ? 'glass-navbar py-3 2xl:py-4 shadow-sm border-b border-slate-200/20 dark:border-slate-800/30' 
+            : 'bg-transparent py-5 2xl:py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-8 flex items-center justify-between">
+        <div className="max-w-[1440px] 2xl:max-w-[1560px] mx-auto px-6 2xl:px-10 flex items-center justify-between gap-4 2xl:gap-8">
           
           {/* Brand Logo Link */}
           <Link 
             to="/" 
-            className="flex items-center gap-2 group focus:outline-none"
+            className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
-            <div className="w-10 h-10 rounded-full bg-[#0F4C81] dark:bg-[#4FB3BF] flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-              <Heart className="w-5 h-5 text-white fill-white dark:text-slate-900 dark:fill-slate-900" />
+            <div className="w-10 h-10 2xl:w-11 2xl:h-11 rounded-full bg-white flex items-center justify-center p-0.5 shadow-sm group-hover:scale-105 transition-transform duration-300 overflow-hidden border border-slate-200/40 shrink-0">
+              <img src={clinicLogo} alt="Dr Grover's Dental Care Logo" className="w-full h-full object-contain rounded-full" />
             </div>
-            <span className={`text-2xl font-extrabold tracking-tight transition-colors ${
+            <span className={`text-base 2xl:text-xl font-extrabold tracking-tight transition-colors whitespace-nowrap ${
               isHomeAndUnscrolled 
                 ? 'text-white group-hover:text-[#4FB3BF]' 
                 : 'text-slate-900 dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#4FB3BF]'
             }`}>
-              SmileCare
+              Dr Grover's Dental Care
             </span>
           </Link>
 
           {/* Desktop Menu Items */}
-          <div className="hidden xl:flex items-center gap-6">
+          <div className="hidden xl:flex items-center gap-1 2xl:gap-3">
             {menuItems.map((item, index) => (
               <NavLink
                 key={index}
                 to={item.path}
                 className={({ isActive }) => 
-                  `text-[14px] font-bold tracking-wide transition-colors duration-200 relative group py-2 uppercase ${
+                  `text-[13px] 2xl:text-[14.5px] font-bold tracking-wide transition-colors duration-200 relative group py-2 px-2 2xl:px-2.5 uppercase whitespace-nowrap ${
                     isActive 
                       ? (isHomeAndUnscrolled ? 'text-[#4FB3BF]' : 'text-[#0F4C81] dark:text-[#4FB3BF]')
                       : (isHomeAndUnscrolled ? 'text-slate-200 hover:text-[#4FB3BF]' : 'text-slate-700 dark:text-slate-300 hover:text-[#0F4C81] dark:hover:text-[#4FB3BF]')
@@ -99,16 +99,16 @@ export const Navbar: React.FC = () => {
                 }
               >
                 {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#4FB3BF] transition-all duration-300 group-hover:w-full" />
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#4FB3BF] scale-x-0 transition-transform duration-300 group-hover:scale-x-100" />
               </NavLink>
             ))}
           </div>
 
           {/* Action Controls */}
-          <div className="hidden xl:flex items-center gap-4">
+          <div className="hidden xl:flex items-center shrink-0">
             <button
               onClick={() => openBooking()}
-              className="px-6 py-2.5 rounded-full bg-[#0F4C81] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#0B3A63] hover:shadow-lg hover:shadow-[#0F4C81]/25 transition-all duration-300 transform active:scale-95 border border-white/10"
+              className="px-5 2xl:px-7 py-2.5 2xl:py-3 rounded-full bg-[#0F4C81] text-white text-xs 2xl:text-sm font-bold uppercase tracking-wider hover:bg-[#0B3A63] hover:shadow-lg hover:shadow-[#0F4C81]/25 transition-all duration-300 transform active:scale-95 border border-white/10 shrink-0 whitespace-nowrap"
             >
               Book Appointment
             </button>

@@ -20,21 +20,21 @@ export const Appointment: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28 pb-20">
       <SEO 
-        title="Book Online Appointment | SmileCare Premium Practice"
-        description="Schedule your dental checkup or dental surgery consult online at SmileCare. Fast verification for PPO insurances."
+        title="Book Dental Appointment Online | Dr Grover's Dental Care Lucknow"
+        description="Schedule your dental consultation or checkup online at Dr Grover's Dental Care in Naka Hindola, Lucknow. Call +91 99199 74709."
       />
 
       <div className="max-w-7xl mx-auto px-8 py-12">
         {/* Header */}
         <div className="text-center space-y-4 mb-16">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#E8F4FF] dark:bg-[#0F4C81]/30 text-sm font-semibold text-[#0F4C81] dark:text-[#4FB3BF]">
-            <HeartHandshake className="w-4 h-4" /> Priority Consultation
+            <HeartHandshake className="w-4 h-4" /> Consultation Scheduling
           </span>
           <h1 className="text-4xl md:text-5xl font-extrabold text-slate-800 dark:text-white tracking-tight">
             Schedule Your Visit
           </h1>
           <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
-            Submit your contact information, select a specialized doctor, and pick an available slot. We will confirm your visit details within minutes.
+            Submit your contact details, select a treatment, and choose your preferred time slot. Our clinic desk will confirm your appointment details.
           </p>
         </div>
 
@@ -61,14 +61,14 @@ export const Appointment: React.FC = () => {
             {/* Conversion trust points */}
             <div className="bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 rounded-3xl p-8 shadow-md space-y-6">
               <h3 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                <ShieldCheck className="w-6 h-6 text-[#4FB3BF]" /> Booking Guarantee
+                <ShieldCheck className="w-6 h-6 text-[#4FB3BF]" /> Our Care Commitment
               </h3>
               
               <ul className="space-y-4">
                 {[
-                  { title: 'Certified Specialists', desc: 'Consultations are handled directly by board-certified DDS practitioners.', icon: Award },
-                  { title: 'Zero Wait Policy', desc: 'We coordinate schedules to ensure you are seated within 5 minutes of arrival.', icon: ShieldCheck },
-                  { title: 'Insurance Support', desc: 'Free instant benefit checks for all major PPO insurance policies.', icon: HeartHandshake }
+                  { title: 'Experienced Surgeons', desc: 'Consultations handled directly by senior dental surgeons with 20+ years practice.', icon: Award },
+                  { title: 'Prompt Scheduling', desc: 'Carefully organized slots to minimize waiting and ensure attentive care.', icon: ShieldCheck },
+                  { title: 'Transparent Advice', desc: 'Clear explanation of treatment options and root causes before starting.', icon: HeartHandshake }
                 ].map((item, idx) => {
                   const Icon = item.icon;
                   return (
@@ -89,17 +89,17 @@ export const Appointment: React.FC = () => {
             {/* Insurance Acceptance Info */}
             <div className="bg-[#202A36] text-white rounded-3xl p-8 shadow-md">
               <h3 className="text-lg font-bold mb-4 text-[#4FB3BF] flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5" /> PPO Networks accepted
+                <ShieldCheck className="w-5 h-5" /> Payment & Support
               </h3>
               <p className="text-slate-300 text-xs leading-relaxed mb-6">
-                We accept most dental PPO policies. On the day of your consult, we handle all claim filing directly.
+                We accept multiple convenient payment modes and assist with insurance paperwork and receipts.
               </p>
               
               <div className="grid grid-cols-2 gap-3">
                 {insurancePartners.map((ins, idx) => (
                   <div key={idx} className="bg-slate-800/80 border border-slate-700/50 rounded-xl p-3 text-center">
-                    <h4 className="text-xs font-bold text-white leading-none">{ins.name}</h4>
-                    <p className="text-[9px] text-[#4FB3BF] font-semibold mt-1 uppercase tracking-wider">{ins.type}</p>
+                    <p className="text-xs font-bold text-white">{ins.name}</p>
+                    <span className="text-[10px] text-[#4FB3BF] font-semibold">{ins.type}</span>
                   </div>
                 ))}
               </div>
@@ -108,6 +108,7 @@ export const Appointment: React.FC = () => {
           </div>
 
         </div>
+
       </div>
     </div>
   );

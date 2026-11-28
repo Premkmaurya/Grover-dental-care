@@ -33,7 +33,7 @@ export const ServiceDetails: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28 pb-20 animate-fade-in">
       <SEO 
-        title={`${service.title} | Premium Treatment | SmileCare`}
+        title={`${service.title} | Dr Grover's Dental Care Lucknow`}
         description={service.description}
         schemas={[schema]}
       />

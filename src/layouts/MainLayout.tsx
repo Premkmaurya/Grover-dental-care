@@ -98,7 +98,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
       {/* Floating WhatsApp Bubble */}
       <a
-        href="https://wa.me/15551234567"
+        href="https://wa.me/919919974709"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-24 right-6 md:bottom-8 md:right-8 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-2xl hover:scale-105 transition-transform duration-300 group"
@@ -122,18 +122,18 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           <span>Book Appointment</span>
         </button>
         <a
-          href="tel:+15551234567"
+          href="tel:+919919974709"
           className="bg-[#4FB3BF] hover:bg-[#3ea2ae] text-white px-4 py-3 rounded-r-2xl shadow-xl flex items-center gap-2.5 -translate-x-[75%] hover:translate-x-0 transition-transform duration-300 cursor-pointer font-semibold text-sm border-y border-r border-white/10"
         >
           <Phone className="w-5 h-5 flex-shrink-0" />
-          <span>Call: (555) 123-4567</span>
+          <span>Call: +91 99199 74709</span>
         </a>
       </div>
 
       {/* Sticky Mobile Bottom Bar (High Conversion Widget) */}
       <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/50 dark:border-slate-800/50 p-4 flex md:hidden gap-4 shadow-2xl">
         <a
-          href="tel:+15551234567"
+          href="tel:+919919974709"
           className="flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs border border-slate-200 dark:border-slate-700 shadow-sm"
         >
           <Phone className="w-4 h-4 text-[#4FB3BF]" /> Call Office

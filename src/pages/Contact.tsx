@@ -34,8 +34,8 @@ export const Contact: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28">
       <SEO 
-        title="Contact Us & Hours | SmileCare Dental Clinic"
-        description="Connect with our clinic team. Get directions, business hours, emergency helplines, and send clinical queries online."
+        title="Contact Us & Clinic Timings | Dr Grover's Dental Care Lucknow"
+        description="Contact Dr Grover's Dental Care in Naka Hindola, Lucknow. View address, call +91 99199 74709, clinic opening hours, and location directions."
       />
 
       <div className="max-w-7xl mx-auto px-8 py-12">
@@ -45,10 +45,10 @@ export const Contact: React.FC = () => {
             <Compass className="w-4 h-4" /> Locate Practice
           </span>
           <h1 className="text-4xl md:text-5xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-            Connect With SmileCare
+            Connect With Dr Grover's Dental Care
           </h1>
           <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
-            Have questions about veneer procedures, Invisalign quotes, or scheduling slots? Send our front-desk specialists a message or call us.
+            Have questions about root canals, extractions, dental implants, or appointment timings? Send our clinic team a message or call us directly.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export const Contact: React.FC = () => {
           
           {/* Left info column */}
           <div className="lg:col-span-5 space-y-8">
-            <h3 className="text-2xl font-bold text-slate-800 dark:text-white">Clinic Headquarters</h3>
+            <h3 className="text-2xl font-bold text-slate-800 dark:text-white">Clinic Location & Hours</h3>
             
             <div className="space-y-4">
               <div className="flex items-start gap-4 p-5 bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 rounded-3xl shadow-sm">
@@ -65,8 +65,10 @@ export const Contact: React.FC = () => {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">Office Address</h4>
-                  <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">123 Dental Suite, Medical District, NY 10001</p>
+                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">Clinic Address</h4>
+                  <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">
+                    Basement Floor, Galaxy Hotel Building, B2, Aishbagh Chauraha, Naka Hindola, Lucknow, UP 226004
+                  </p>
                 </div>
               </div>
 
@@ -75,8 +77,10 @@ export const Contact: React.FC = () => {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">Call Center</h4>
-                  <p className="text-[#0F4C81] dark:text-[#4FB3BF] font-semibold text-xs mt-1">(555) 123-4567</p>
+                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">Contact Number</h4>
+                  <p className="text-[#0F4C81] dark:text-[#4FB3BF] font-semibold text-xs mt-1">
+                    <a href="tel:+919919974709" className="hover:underline">+91 99199 74709</a>
+                  </p>
                 </div>
               </div>
 
@@ -85,9 +89,10 @@ export const Contact: React.FC = () => {
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">Clinic Schedule</h4>
+                  <h4 className="font-bold text-slate-800 dark:text-white text-sm">Clinic Timings</h4>
                   <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">Mon - Fri: {businessHours.weekday}</p>
                   <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Saturday: {businessHours.saturday}</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Sunday: {businessHours.sunday}</p>
                 </div>
               </div>
             </div>
@@ -116,7 +121,7 @@ export const Contact: React.FC = () => {
                   <Heart className="w-3.5 h-3.5 text-white fill-white" />
                 </div>
                 <span className="mt-1.5 px-3 py-1 bg-[#202A36] text-white text-[9px] font-bold rounded-lg shadow-md uppercase tracking-wider whitespace-nowrap">
-                  SmileCare Clinic
+                  Dr Grover's Dental Care
                 </span>
               </div>
             </div>
@@ -133,7 +138,7 @@ export const Contact: React.FC = () => {
                   </div>
                   <h3 className="text-2xl font-bold text-slate-800 dark:text-white">Message Dispatched!</h3>
                   <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm mx-auto leading-relaxed">
-                    Thank you. Your message has been successfully routed to our front desk. We will respond via email within 2 hours.
+                    Thank you. Your message has been routed to our clinic desk. Our team will contact you shortly regarding your enquiry.
                   </p>
                   <button
                     onClick={() => setIsSuccess(false)}
@@ -151,7 +156,7 @@ export const Contact: React.FC = () => {
                     <h3 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
                       <Mail className="text-[#4FB3BF] w-6 h-6" /> Online Query Desk
                     </h3>
-                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">Submit general questions or pricing queries.</p>
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">Submit dental questions or appointment enquiries.</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -160,7 +165,7 @@ export const Contact: React.FC = () => {
                       <label className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Full Name</label>
                       <input
                         type="text"
-                        placeholder="John Doe"
+                        placeholder="Your Name"
                         {...register("name", { required: "Name is required" })}
                         className={`w-full px-4 py-3 rounded-xl border dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-sm dark:text-white ${
                           errors.name ? 'border-red-400' : 'border-slate-200 dark:border-slate-800'
@@ -174,7 +179,7 @@ export const Contact: React.FC = () => {
                       <label className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Email Address</label>
                       <input
                         type="email"
-                        placeholder="john@example.com"
+                        placeholder="name@example.com"
                         {...register("email", { 
                           required: "Email is required",
                           pattern: { value: /^\S+@\S+$/i, message: "Invalid email" } 
@@ -191,7 +196,7 @@ export const Contact: React.FC = () => {
                       <label className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Phone Number</label>
                       <input
                         type="tel"
-                        placeholder="(123) 456-7890"
+                        placeholder="+91 99199 74709"
                         {...register("phone")}
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-sm dark:text-white"
                       />
@@ -202,7 +207,7 @@ export const Contact: React.FC = () => {
                       <label className="block text-slate-700 dark:text-slate-300 text-xs font-bold uppercase mb-2">Message</label>
                       <textarea
                         rows={5}
-                        placeholder="How can we assist you?"
+                        placeholder="How can our dental team assist you?"
                         {...register("message", { required: "Message is required" })}
                         className={`w-full px-4 py-3 rounded-xl border dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-sm dark:text-white resize-none ${
                           errors.message ? 'border-red-400' : 'border-slate-200 dark:border-slate-800'

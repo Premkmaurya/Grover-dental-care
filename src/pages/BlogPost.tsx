@@ -32,7 +32,7 @@ export const BlogPost: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28 pb-20">
       <SEO 
-        title={`${post.title} | SmileCare Blog`}
+        title={`${post.title} | Dr Grover's Dental Care`}
         description={post.excerpt}
         ogImage={post.image}
         schemas={[schema]}
@@ -149,7 +149,7 @@ export const BlogPost: React.FC = () => {
               <div>
                 <h4 className="font-extrabold text-slate-800 dark:text-white text-sm">Written By</h4>
                 <p className="text-[11px] text-[#4FB3BF] font-semibold mt-0.5">{post.author}</p>
-                <p className="text-[10px] text-slate-400 mt-2 leading-relaxed">SmileCare board-certified dentist contributing to clinical education.</p>
+                <p className="text-[10px] text-slate-400 mt-2 leading-relaxed">Dental surgeon at Dr Grover's Dental Care contributing to patient education.</p>
               </div>
             </div>
 

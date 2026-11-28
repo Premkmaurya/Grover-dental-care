@@ -32,7 +32,7 @@ export const DoctorProfile: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pt-28 pb-20">
       <SEO 
-        title={`${doc.name} | Dentist Specialist | SmileCare`}
+        title={`${doc.name} | Dentist Specialist | Dr Grover's Dental Care`}
         description={doc.bio}
         schemas={[schema]}
       />

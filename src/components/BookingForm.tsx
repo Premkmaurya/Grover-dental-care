@@ -16,24 +16,24 @@ interface FormInput {
 }
 
 const servicesList = [
-  "Teeth Cleaning",
-  "Teeth Whitening",
-  "Dental Implants",
   "Root Canal Treatment",
-  "Orthodontics",
-  "Invisalign",
-  "Cosmetic Dentistry",
-  "Pediatric Dentistry"
+  "Dental Implants",
+  "Teeth Cleaning & Scaling",
+  "Teeth Whitening",
+  "Orthodontics & Clear Aligners",
+  "Cosmetic Dentistry & Crowns",
+  "Pediatric Dentistry",
+  "Tooth Extractions & Oral Surgery"
 ];
 
 const doctorsList = [
-  "Dr. Alexander Adams (Implants & Surgery)",
-  "Dr. Sarah Chen (Orthodontics & Invisalign)",
-  "Dr. Marcus Miller (Cosmetic & General)"
+  "Dr. Rohit Grover (Root Canal & Implants)",
+  "Dr. Shivanjali (Oral Surgery & Extractions)",
+  "Dr. Sulabh Grover (Orthodontics & Aligners)"
 ];
 
 const timeSlots = [
-  "09:00 AM", "10:00 AM", "11:00 AM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM"
+  "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", "05:00 PM", "06:00 PM", "07:00 PM", "08:00 PM"
 ];
 
 export const BookingForm: React.FC = () => {
@@ -133,7 +133,7 @@ export const BookingForm: React.FC = () => {
           </label>
           <input
             type="tel"
-            placeholder="(123) 456-7890"
+            placeholder="+91 99199 74709"
             {...register("phone", { required: "Phone number is required" })}
             className={`w-full px-4 py-3 rounded-xl border bg-white dark:bg-slate-800 text-slate-800 dark:text-white border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#4FB3BF] transition-all text-sm ${
               errors.phone ? 'border-red-400' : 'border-slate-200 dark:border-slate-700'

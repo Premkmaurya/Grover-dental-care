@@ -1,6 +1,6 @@
 import React, { useCallback, useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Heart } from 'lucide-react';
+import clinicLogo from '../assets/logo.png';
 import { gsap } from 'gsap';
 import { useTheme } from '../context/ThemeContext';
 import './StaggeredMenu.css';
@@ -401,14 +401,14 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         <div className="sm-logo" aria-label="Logo">
           <Link 
             to="/" 
-            className="flex items-center gap-2 group focus:outline-none"
+            className="flex items-center gap-3 group focus:outline-none"
             onClick={closeMenu}
           >
-            <div className="w-10 h-10 rounded-full bg-[#0F4C81] dark:bg-[#4FB3BF] flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-              <Heart className="w-5 h-5 text-white fill-white dark:text-slate-900 dark:fill-slate-900" />
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center p-0.5 shadow-sm group-hover:scale-105 transition-transform duration-300 overflow-hidden border border-slate-200/40">
+              <img src={clinicLogo} alt="Dr Grover's Dental Care Logo" className="w-full h-full object-contain rounded-full" />
             </div>
-            <span className={`text-2xl font-extrabold tracking-tight transition-colors ${logoTextColor}`}>
-              SmileCare
+            <span className={`text-xl font-extrabold tracking-tight transition-colors ${logoTextColor}`}>
+              Dr Grover's Dental Care
             </span>
           </Link>
         </div>

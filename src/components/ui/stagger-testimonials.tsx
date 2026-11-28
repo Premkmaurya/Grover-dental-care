@@ -8,124 +8,28 @@ const SQRT_5000 = Math.sqrt(5000);
 
 const testimonials = [
   {
-    tempId: 0,
-    testimonial: "My go-to dental clinic. The Invisalign process was smooth and the results are amazing!",
-    by: "Alex Jenkins, Invisalign Patient",
-    imgSrc: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 1,
-    testimonial: "The dental implant procedure was completely pain-free. I highly recommend SmileCare!",
-    by: "Dan Miller, Implant Patient",
-    imgSrc: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&q=80"
-  },
-  {
     tempId: 2,
-    testimonial: "I've always been anxious about dentist visits, but the staff here made me feel so relaxed.",
-    by: "Stephanie Ross, General Dentistry",
-    imgSrc: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&q=80"
+    testimonial: "Sir dr. Rohit ji and dr. Shivanjali mam provide excellent traetment, and i feel much better.",
+    by: "Jay Sons, Verified Google Review",
+    imgSrc: "https://lh3.googleusercontent.com/a/ACg8ocL8PRM2paPtfuR-dnUVRMKNl_aIc9UJYsVg-RlyY1ZvBsaCvLU=s120-c-rp-mo-br100"
   },
   {
     tempId: 3,
-    testimonial: "SmileCare's preventative care keeps my family's teeth perfectly healthy. The best choice!",
-    by: "Marie Adams, Family Plan Patient",
-    imgSrc: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&q=80"
+    testimonial: "Best dental treatment,patient since 10 yrs",
+    by: "ritesh sawhney, Verified Google Review",
+    imgSrc: "https://lh3.googleusercontent.com/a-/ALV-UjW6QI_8SjfEFgpPTlIW5vww-0SZwfWE_--33z_Nkib2o1Expq0=s120-c-rp-mo-br100"
   },
   {
     tempId: 4,
-    testimonial: "If I could give 11 stars for their cosmetic veneers, I'd give 12. Unbelievable results!",
-    by: "Andre Chen, Veneers Patient",
-    imgSrc: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&q=80"
+    testimonial: "Good and veri  dental clinic and dr. So veri nice",
+    by: "Muskan Rathour, Verified Google Review",
+    imgSrc: "https://lh3.googleusercontent.com/a/ACg8ocKP2QAcOx0GemN08E6VDosWUyL4_lRpUM5o83GyM9xpzyqjNA=s120-c-rp-mo-br100"
   },
   {
     tempId: 5,
-    testimonial: "SO SO SO HAPPY I found this clinic! They resolved my wisdom tooth pain in just one visit.",
-    by: "Jeremy Scott, Emergency Patient",
-    imgSrc: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 6,
-    testimonial: "Took some convincing to get implants, but now that I have them, I'm never looking back.",
-    by: "Pam Green, Restoration Patient",
-    imgSrc: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 7,
-    testimonial: "The restoration work is incredible. My self-confidence has improved so much!",
-    by: "Daniel Foster, Cosmetic Patient",
-    imgSrc: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 8,
-    testimonial: "SmileCare is just the best dental practice. Period.",
-    by: "Fernando Diaz, Preventative Patient",
-    imgSrc: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 9,
-    testimonial: "I started visiting SmileCare 5 years ago and my oral hygiene is at its absolute best.",
-    by: "Andy Kim, Long-term Patient",
-    imgSrc: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 10,
-    testimonial: "I've been searching for an honest, premium dentist for years. Glad I finally found SmileCare!",
-    by: "Pete Sanders, General Dentistry",
-    imgSrc: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 11,
-    testimonial: "The treatment plan was clear and transparent. No surprise costs, just great results.",
-    by: "Marina Velez, Invisalign Patient",
-    imgSrc: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 12,
-    testimonial: "SmileCare's patient care team is unparalleled. They checked on me the day after surgery.",
-    by: "Olivia Harper, Surgery Patient",
-    imgSrc: "https://images.unsplash.com/photo-1548142813-c348350df52b?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 13,
-    testimonial: "The comfort and professionalism at SmileCare are off the charts. Absolutely top tier!",
-    by: "Raj Patel, Orthodontic Patient",
-    imgSrc: "https://images.unsplash.com/photo-1488161628813-04466f872be2?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 14,
-    testimonial: "Their digital 3D scanning is amazing. The crown fits perfectly. A true game-changer!",
-    by: "Lila Young, Crown & Bridge Patient",
-    imgSrc: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 15,
-    testimonial: "The root canal treatment was completely painless. Modern dentistry at its finest!",
-    by: "Trevor Hall, Root Canal Patient",
-    imgSrc: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 16,
-    testimonial: "I appreciate how SmileCare uses the latest laser and 3D technologies. Always one step ahead.",
-    by: "Naomi Ward, Tech-driven Treatment",
-    imgSrc: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 17,
-    testimonial: "Getting teeth whitening here was a fantastic decision. The confidence boost is incredible!",
-    by: "Victor Cruz, Whitening Patient",
-    imgSrc: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 18,
-    testimonial: "SmileCare's clinical hygiene is flawless and their rooms feel like a luxury spa. Perfect balance!",
-    by: "Yuki Tanaka, Spa Experience",
-    imgSrc: "https://images.unsplash.com/photo-1520341280432-4749d4d7bcf9?w=150&h=150&fit=crop&q=80"
-  },
-  {
-    tempId: 19,
-    testimonial: "We've tried many practices, but SmileCare stands out in terms of comfort and care.",
-    by: "Zoe Bell, Family Dentistry",
-    imgSrc: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=150&h=150&fit=crop&q=80"
+    testimonial: "Excellent treatment",
+    by: "BP Singh, Verified Google Review",
+    imgSrc: "https://lh3.googleusercontent.com/a/ACg8ocLmICC_E8dYTBEYfAoftzhzJv9AG7tdzbU8YqvvS-r_glGZEA=s120-c-rp-mo-br100"
   }
 ];
 
