@@ -110,9 +110,17 @@ export const getDentistSchema = () => {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
     'name': "Dr Grover's Dental Care",
+    'alternateName': 'Grover Dental Care',
+    'description': "Dr Grover's Dental Care is a dental clinic in Naka Hindola, Lucknow, providing family dental care and treatments including root canals, dental implants, and crowns.",
     'image': `${siteUrl}/hero.webp`,
+    'logo': `${siteUrl}/logo.webp`,
     '@id': `${siteUrl}/#dentist`,
     'url': siteUrl,
+    'sameAs': [
+      googleBusinessProfile.mapsUrl,
+      'https://www.instagram.com/drgroversdentalcare/',
+      'https://youtube.com/@dr.groversdentalcare'
+    ],
     'telephone': '+91 9919974709',
     'priceRange': '₹₹',
     'address': {

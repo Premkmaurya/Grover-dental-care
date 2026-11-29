@@ -48,8 +48,8 @@ export const Home: React.FC = () => {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen transition-colors duration-300">
       <SEO 
-        title="Dr Grover's Dental Care | Best Dental Clinic in Naka Hindola, Lucknow"
-        description="Dr Grover's Dental Care in Naka Hindola, Lucknow is a trusted dental clinic for painless root canal treatment, dental implants, crowns, and family dental care. Over 20 years experience."
+        title="Grover Dental Care in Lucknow | Dr Grover's Dental Care"
+        description="Looking for Grover Dental Care in Lucknow? Visit Dr Grover's Dental Care in Naka Hindola for root canal treatment, dental implants, crowns, and family dental care."
         ogImage="/hero.webp"
         schemas={[dentistSchema]}
       />
@@ -79,10 +79,10 @@ export const Home: React.FC = () => {
 
             <h1 className="flex flex-col items-center tracking-tighter leading-none mb-6">
               <span className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-slate-200">
-                Healthy.
+                Grover Dental
               </span>
               <span className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold text-[#4FB3BF] mt-[-10px] md:mt-[-16px]">
-                Confident Smiles.
+                Care in Lucknow
               </span>
             </h1>
 
